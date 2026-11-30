@@ -11,7 +11,7 @@
   "serial_rust_tests": 203,
   "distance_tests": 18,
   "model_tests": 2,
-  "artifact_tests": 10,
+  "artifact_tests": 12,
   "clippy": "exit0; existing warnings",
   "fresh_smoke_proofs": 6,
   "smoke_hashes_matching_aws": 6,
@@ -83,5 +83,6 @@
   "complete_packaged_manifest_files_verified": 13103,
   "packaged_offline_cargo_metadata_preserves_lock": true,
   "complete_packaged_full_search_passed": true,
-  "memory_scope": "Fresh sequential proof-only processes guarded at2/2.5GiB; maintainedpaper22 uses2.5GiBfree; check/smoke includesbuild/tests allowance8GiB."
+  "memory_scope": "Fresh sequential proof-only processes guarded at2/2.5GiB; maintainedpaper22 uses2.5GiBfree; check/smoke includesbuild/tests allowance8GiB.",
+  "nested_dependency_manifest_tamper_regression": "two tests pass"
 }

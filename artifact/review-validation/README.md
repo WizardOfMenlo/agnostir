@@ -11,7 +11,7 @@ peak of 1.554 GiB; the revised allowance is 2.5 GiB currently free, with one Car
 build job by default. The measured RSS is not a universal minimum.
 
 The Rust suites passed 204 default-feature and 203 serial tests. The numerical,
-model and artifact suites passed 18, 2 and 10 tests. The full numerical base-grid
+model and artifact suites passed 18, 2 and 12 tests. The full numerical base-grid
 and joint search was regenerated, selecting the recorded Table 6 parameters.
 The later fresh Table 3 comparison passed 221 expected/result checks.
 

@@ -12,7 +12,7 @@ Docker recipe has not been rebuilt on this host; no new Docker validation or
 portal upload is claimed.
 
 Native checks passed 204 default-feature and 203 serial Rust tests, plus
-18 numerical, two model and ten artifact tests. The six reduced-size and four
+18 numerical, two model and twelve artifact tests. The six reduced-size and four
 paper-sized proofs were regenerated and matched all retained AWS digests.
 The paper22 wrapper passed 221 comparison checks. These checks do not establish
 fresh full-size timings. No paper TeX or sibling-paper files were edited;

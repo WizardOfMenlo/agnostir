@@ -99,7 +99,7 @@ def main():
         indent=2) + "\n")
     with (out / "SHA256SUMS").open("w") as sums:
         for path in sorted(out.rglob("*")):
-            if path.is_file() and path.name != "SHA256SUMS":
+            if path.is_file() and path != out / "SHA256SUMS":
                 sums.write(f"{sha(path)}  {path.relative_to(out)}\n")
     print(json.dumps(dict(output=str(out), rust_packages=len(copied), wheels=len(wheel_records))))
 

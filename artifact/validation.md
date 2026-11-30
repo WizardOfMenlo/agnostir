@@ -149,8 +149,8 @@ The 204 parallel /203 serial Rust tests pass; all six reduced-size and all four
 paper-sized proofs match the AWS digests after the licensing/dependency changes.
 The paper22 wrapper and automatic comparison passed221 checks. The complete
 numerical sparse-base and joint search was regenerated successfully, including
-213 checks from the complete unpacked artifact. All 13,103 packaged manifest
-entries verified. Plain offline Cargo metadata left the canonical lockfile unchanged.
+213 checks from the complete unpacked artifact. The preview package's 13,103 manifest
+entries verified; the final archive's SHA256SUMS defines its full inventory. Plain offline Cargo metadata left the canonical lockfile unchanged.
 The revised Docker recipe is pinned to a dated Debian snapshot but has not been
 rebuilt here; earlier Docker claims above refer to their unchanged historical
 records. No new2^28 timing or validated32GiB advantage is claimed.

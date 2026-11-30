@@ -18,7 +18,7 @@ root = Path(directory).resolve()
 if mode == 'manifest':
     with (root/'SHA256SUMS').open('w') as stream:
         for p in sorted(root.rglob('*')):
-            if p.is_file() and p.name != 'SHA256SUMS':
+            if p.is_file() and p != root/'SHA256SUMS':
                 stream.write(f'{sha(p)}  {p.relative_to(root)}\n')
 elif mode == 'evidence':
     count = 0
