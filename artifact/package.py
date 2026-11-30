@@ -40,7 +40,7 @@ def main():
     def copy(path, target=None):
         target = out / (target if target is not None else path.relative_to(ROOT))
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, target)
+        shutil.copy2(path, target)
 
     for name in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "LICENSE", "AI_DISCLOSURE.md",
                  "Dockerfile", ".dockerignore", ".gitattributes", "requirements-analysis.txt",
