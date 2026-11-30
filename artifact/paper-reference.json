@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "paper": "ASIACRYPT2026 submitted LLNCS paper, AppendixD and Table1",
+  "sources": [
+    "AgnosSTIR/sections/intro.tex:185-194",
+    "AgnosSTIR/sections/evaluation.tex:116-140,226-251,320-330",
+    "artifact/expected-proofs.json"
+  ],
+  "table1": {
+    "base_distances": [
+      0.001,
+      0.003,
+      0.01,
+      0.03
+    ],
+    "repetitions": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      16,
+      25,
+      50,
+      100
+    ],
+    "values": [
+      [
+        0.2252,
+        0.3212,
+        0.3806,
+        0.4659,
+        0.5292,
+        0.6478,
+        0.7378,
+        0.8351,
+        0.8925
+      ],
+      [
+        0.2272,
+        0.3234,
+        0.3882,
+        0.4766,
+        0.5414,
+        0.6611,
+        0.7506,
+        0.8458,
+        0.9011
+      ],
+      [
+        0.2293,
+        0.3257,
+        0.3968,
+        0.4906,
+        0.5579,
+        0.6798,
+        0.7686,
+        0.8609,
+        0.9129
+      ],
+      [
+        0.2311,
+        0.3278,
+        0.4034,
+        0.5039,
+        0.5746,
+        0.6995,
+        0.7877,
+        0.8764,
+        0.9247
+      ]
+    ],
+    "security_bits": 100,
+    "field_log": 256,
+    "message_log": 20,
+    "base_inverse_rate": 1.1,
+    "printed_decimals": 4,
+    "printing_rule": "floor to printed_decimals"
+  },
+  "table3": [
+    {
+      "code": "era",
+      "message_log": 22,
+      "eta": 6,
+      "queries": 836,
+      "proof_bytes": 4010824,
+      "proof_sha256": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+      "commit_ms": 547.936,
+      "prove_ms": 404.666,
+      "verify_ms": 61.858
+    },
+    {
+      "code": "basefold",
+      "message_log": 22,
+      "eta": 6,
+      "queries": 927,
+      "proof_bytes": 4177416,
+      "proof_sha256": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+      "commit_ms": 432.036,
+      "prove_ms": 410.508,
+      "verify_ms": 30.499
+    },
+    {
+      "code": "brakedown",
+      "message_log": 22,
+      "eta": 6,
+      "queries": 1974,
+      "proof_bytes": 6438728,
+      "proof_sha256": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+      "commit_ms": 1012.292,
+      "prove_ms": 421.097,
+      "verify_ms": 147.11
+    },
+    {
+      "code": "ea",
+      "message_log": 22,
+      "eta": 6,
+      "queries": 1974,
+      "proof_bytes": 6443944,
+      "proof_sha256": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+      "commit_ms": 6696.191,
+      "prove_ms": 409.794,
+      "verify_ms": 811.055
+    }
+  ],
+  "table4": [
+    {
+      "code": "era",
+      "message_log": 28,
+      "eta": 8,
+      "queries": 816,
+      "proof_bytes": 40541384,
+      "proof_sha256": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+      "commit_ms": 29575,
+      "prove_ms": 18132,
+      "verify_ms": 1046.157,
+      "block_length": 4404016,
+      "distance": 0.225055
+    },
+    {
+      "code": "basefold",
+      "message_log": 28,
+      "eta": 9,
+      "queries": 1033,
+      "proof_bytes": 33989320,
+      "proof_sha256": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+      "commit_ms": 17193,
+      "prove_ms": 18089,
+      "verify_ms": 232.447,
+      "block_length": 1048576,
+      "distance": 0.182429
+    },
+    {
+      "code": "brakedown",
+      "message_log": 28,
+      "eta": 9,
+      "queries": 1974,
+      "proof_bytes": 49624040,
+      "proof_sha256": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+      "commit_ms": 86297,
+      "prove_ms": 18200,
+      "verify_ms": 1367.456,
+      "block_length": 1048576,
+      "distance": 0.1
+    },
+    {
+      "code": "ea",
+      "message_log": 28,
+      "eta": 9,
+      "queries": 1974,
+      "proof_bytes": 49622792,
+      "proof_sha256": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+      "commit_ms": 937552,
+      "prove_ms": 18172,
+      "verify_ms": 10610.487,
+      "block_length": 1048576,
+      "distance": 0.1
+    }
+  ],
+  "table6": [
+    {
+      "code": "era-corrected",
+      "message_log": 28,
+      "eta": 6,
+      "queries": 888,
+      "proof_bytes": 3622568,
+      "proof_sha256": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+      "commit_ms": 25987,
+      "prove_ms": 57531,
+      "verify_ms": 38.495,
+      "terminal_queries": 156,
+      "output_log": 21,
+      "output_log_rate": 3,
+      "terminal_log": 11,
+      "index_rows": 39,
+      "online_rows": 23,
+      "block_length": 17791524,
+      "distance": 0.216292,
+      "base_parameters": {
+        "alpha": 0.017,
+        "inverse_rate": 1.03,
+        "cn": 9,
+        "dn": 20,
+        "base_case": "zero-pad"
+      }
+    },
+    {
+      "code": "basefold-local",
+      "message_log": 28,
+      "eta": 4,
+      "queries": 1290,
+      "proof_bytes": 6004040,
+      "proof_sha256": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+      "commit_ms": 18767,
+      "prove_ms": 18579,
+      "verify_ms": 56.703,
+      "terminal_log": 12,
+      "block_length": 33554432,
+      "distance": 0.154398
+    }
+  ],
+  "table5": {
+    "era": {
+      "proof_kb": 4013.728,
+      "field_elements": 72418,
+      "hashes": 53011,
+      "eta": 64,
+      "k_exponents": [
+        26,
+        25
+      ],
+      "basefold_inverse_rate": 8,
+      "era_inverse_rate": 4.84,
+      "era_distance": 0.221817,
+      "basefold_distance": 0.742531,
+      "terminal_message_exp": 12
+    },
+    "basefold": {
+      "proof_kb": 9846.56,
+      "field_elements": 82233,
+      "hashes": 225472,
+      "eta": 32,
+      "k0_exp": 27,
+      "basefold_inverse_rate": 2,
+      "basefold_distance": 0.152454,
+      "terminal_message_exp": 12
+    }
+  },
+  "figure7": [
+    {
+      "message_log": 24,
+      "baseline_kb": 3376.288,
+      "historical_era_kb": 2524.096,
+      "corrected_era_kb": 5362.784
+    },
+    {
+      "message_log": 26,
+      "baseline_kb": 4507.392,
+      "historical_era_kb": 2879.008,
+      "corrected_era_kb": 2937.408
+    },
+    {
+      "message_log": 28,
+      "baseline_kb": 5917.856,
+      "historical_era_kb": 3300.576,
+      "corrected_era_kb": 3341.504
+    },
+    {
+      "message_log": 30,
+      "baseline_kb": 7668.16,
+      "historical_era_kb": 3673.856,
+      "corrected_era_kb": 3690.016
+    },
+    {
+      "message_log": 32,
+      "baseline_kb": 9846.56,
+      "historical_era_kb": 4008.864,
+      "corrected_era_kb": 4013.728
+    }
+  ],
+  "search": {
+    "base_candidates": 4973,
+    "joint_candidates": 2640,
+    "base_groups": 68,
+    "memory_budget_gib": 112,
+    "threads": 16,
+    "message_log": 28
+  },
+  "figure7_correction": "All historical ERA candidates use equal-size input/output chains, outside the strict-shrink construction. Current corrected values use the strict chain generator; not actual serialized proof lengths."
+}

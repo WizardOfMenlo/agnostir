@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1]
 output = Path(sys.argv[1]).resolve()
 files = []
 for name in ['Cargo.toml', 'Cargo.lock', 'LICENSE', 'AI_DISCLOSURE.md', 'README.md',
-             'Dockerfile', 'requirements-analysis.txt', 'SOURCE_VERSION.json',
+             'Dockerfile', 'rust-toolchain.toml', 'requirements-analysis.txt', 'SOURCE_VERSION.json', 'LICENSES',
              'src', 'benches', 'scripts', 'distance-analysis', 'artifact']:
     path = root / name
     for item in sorted(path.rglob('*')) if path.is_dir() else [path]:

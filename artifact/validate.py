@@ -6,6 +6,9 @@ import json
 import sys
 from pathlib import Path
 
+if sys.version_info < (3, 11):
+    raise SystemExit('Python >=3.11 is required for evidence verification.')
+
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()

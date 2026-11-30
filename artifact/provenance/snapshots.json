@@ -1,0 +1,21 @@
+{
+  "description": "Authoritative, unmodified sources of the original measured runs. Original names, dependency declarations, and notices are retained. No new full-size run is claimed.",
+  "snapshots": {
+    "table4": {
+      "path": "table4-source.tar.gz",
+      "sha256": "37a3a74abdba658d8f9a0f6c6477f2d69a513aeeee67edf25f3d4b96f7bde458",
+      "bytes": 297217,
+      "recovered_from": "results/submission-20261016/era-codes-evidence-20261016.tar.gz",
+      "archive_member": "reference-payloads/interleaved28/results/full-n28/source.tar.gz",
+      "campaign": "2026-10-15-aws-r7a4x-n28"
+    },
+    "table6": {
+      "path": "table6-source.tar.gz",
+      "sha256": "5f48761e135028aebd469d4e6a406a4f3e0de1b3cede18ad6cec73a38e97d82d",
+      "bytes": 338320,
+      "recovered_from": "results/submission-20261016/era-codes-evidence-20261016.tar.gz",
+      "archive_member": "reference-payloads/codeswitch28/results/full-n28/source.tar.gz",
+      "campaign": "2026-10-16-era-compact"
+    }
+  }
+}

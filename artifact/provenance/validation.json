@@ -1,0 +1,23 @@
+{
+  "audit_date": "2026-11-30",
+  "comparison_revision": "711dd8ccf62c02925e9a53811db89ba30e55169b",
+  "no_full_size_benchmark_run": true,
+  "checks": {
+    "table4": {
+      "archive_sha256_verified": true,
+      "patch_applies_to_scoped_original_files": true,
+      "all_resulting_rust_cargo_hashes_match_submitted_tree": true,
+      "patch_sha256": "d542cbce63ef2f6ba4cedc12c83fce604b1c702245ed41a4f3649f3ae5d5afe8",
+      "changed_rust_files": 18
+    },
+    "table6": {
+      "archive_sha256_verified": true,
+      "patch_applies_to_scoped_original_files": true,
+      "all_resulting_rust_cargo_hashes_match_submitted_tree": true,
+      "patch_sha256": "d45baa72f6a6e5ab6718483561f77b8117e57dde11dc28432a337fce68d65961",
+      "changed_rust_files": 11
+    }
+  },
+  "memory_checks": "Four unit tests cover Linux cgroup remaining memory, macOS non-overlapping page accounting, insufficient available memory rejection, and unavailable detection. Native memory metadata cannot be read in the restricted Codex sandbox; no machine-memory measurement is claimed here.",
+  "candidate_check": "candidate32-plan.json passed the runner dry-run only; it has no measured proof hashes, timings, or peak memory."
+}

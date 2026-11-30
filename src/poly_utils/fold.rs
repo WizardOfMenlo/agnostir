@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/fold.rs.
+// Local changes: Adapted field bounds and test imports.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 #[cfg(feature = "tracing")]
 use tracing::instrument;
 

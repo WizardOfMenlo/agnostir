@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/dense.rs.
+// Local changes: Adapted field bounds, scalar arithmetic, and test field imports.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 /// A univariate polynomial represented in coefficient form.
 ///
 /// The coefficient of `x^i` is stored at index `i`.

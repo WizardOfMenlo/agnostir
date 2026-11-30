@@ -1,0 +1,214 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3,7 +3,7 @@
+ version = 4
+ 
+ [[package]]
+-name = "agnostir"
++name = "era-codes"
+ version = "0.1.0"
+ dependencies = [
+  "ark-bls12-381",
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,8 +1,9 @@
+ [package]
+-name = "agnostir"
++name = "era-codes"
+ version = "0.1.0"
+ edition = "2024"
+ rust-version = "1.91"
++license = "MIT"
+ default-run = "main"
+ 
+ [lints]
+diff --git a/benches/compare_codes.rs b/benches/compare_codes.rs
+--- a/benches/compare_codes.rs
++++ b/benches/compare_codes.rs
+@@ -1,11 +1,11 @@
+-use agnostir::{
++use ark_ff::{BigInteger, PrimeField};
++use ark_secp256k1::Fr as SecpScalar;
++use criterion::{BatchSize, Criterion, criterion_group, criterion_main};
++use era_codes::{
+     BasefoldCode, BasefoldParams, BrakedownCode, BrakedownParams, EaCode, EaParams, EraCode,
+     ErrorCorrectingCode, FieldElement, ReedSolomonCode, TensorCode,
+     blake3_merkle_commit_interleaved, random_permutation,
+ };
+-use ark_ff::{BigInteger, PrimeField};
+-use ark_secp256k1::Fr as SecpScalar;
+-use criterion::{BatchSize, Criterion, criterion_group, criterion_main};
+ use rand::{Rng, SeedableRng, rngs::SmallRng};
+ use rayon::prelude::*;
+ use std::hint::black_box;
+diff --git a/benches/iopp_bench.rs b/benches/iopp_bench.rs
+--- a/benches/iopp_bench.rs
++++ b/benches/iopp_bench.rs
+@@ -1,4 +1,5 @@
+-use agnostir::{
++use criterion::{Criterion, criterion_group, criterion_main};
++use era_codes::{
+     ErrorCorrectingCode,
+     interleaved_iopp::fs::{Parameters, prove, verify},
+     iopp_experiment::{
+@@ -7,7 +8,6 @@
+     },
+     proof::merkle::Commitment,
+ };
+-use criterion::{Criterion, criterion_group, criterion_main};
+ use rayon::{current_num_threads, prelude::*};
+ use std::{env, hint::black_box};
+ 
+@@ -38,7 +38,7 @@
+         config.rows(),
+         config.seed,
+         current_num_threads(),
+-        env::var("AGNOSTIR_CHUNK_LEN").unwrap_or_else(|_| "8192 (default)".into())
++        env::var("ERA_CHUNK_LEN").unwrap_or_else(|_| "8192 (default)".into())
+     );
+     let (message, point) = config.message_and_point();
+     let sequential_era = current_num_threads() <= config.rows();
+diff --git a/src/bin/compare_iopps.rs b/src/bin/compare_iopps.rs
+--- a/src/bin/compare_iopps.rs
++++ b/src/bin/compare_iopps.rs
+@@ -1,13 +1,13 @@
+ //! Full proof benchmark, with honest labels for the local recursive baseline.
+-use agnostir::proof::profile::Profile;
+-use agnostir::{
++use clap::Parser;
++use era_codes::proof::profile::Profile;
++use era_codes::{
+     BasefoldCode, BasefoldParams, BrakedownBaseCase, BrakedownParams, ErrorCorrectingCode,
+     basefold_iopp::{self, FoldingSetup, InterleavedParameters},
+     era_iopp,
+     iopp_experiment::ExperimentConfig,
+     proof::merkle::Commitment,
+ };
+-use clap::Parser;
+ use rand::{SeedableRng, rngs::SmallRng};
+ use rayon::prelude::*;
+ use std::{
+diff --git a/src/bin/interleaved_iopp.rs b/src/bin/interleaved_iopp.rs
+--- a/src/bin/interleaved_iopp.rs
++++ b/src/bin/interleaved_iopp.rs
+@@ -1,4 +1,5 @@
+-use agnostir::{
++use clap::Parser;
++use era_codes::{
+     ErrorCorrectingCode,
+     interleaved_iopp::fs::{Parameters, prove, verify},
+     iopp_experiment::{
+@@ -7,7 +8,6 @@
+     },
+     proof::merkle::Commitment,
+ };
+-use clap::Parser;
+ use rayon::{current_num_threads, prelude::*};
+ use std::{fs::OpenOptions, io::Write, path::PathBuf, time::Instant};
+ 
+diff --git a/src/bin/main.rs b/src/bin/main.rs
+--- a/src/bin/main.rs
++++ b/src/bin/main.rs
+@@ -1,11 +1,11 @@
+ use std::hint::black_box;
+ use std::time::Instant;
+ 
+-use agnostir::{
++use ark_secp256k1::Fr as SecpScalar;
++use era_codes::{
+     BasefoldCode, BasefoldParams, BrakedownCode, BrakedownParams, EraCode, ErrorCorrectingCode,
+     FieldElement, TensorCode, random_permutation,
+ };
+-use ark_secp256k1::Fr as SecpScalar;
+ use rand::{SeedableRng, rngs::SmallRng};
+ use rayon::prelude::*;
+ 
+diff --git a/src/bin/profile_era_commit_split.rs b/src/bin/profile_era_commit_split.rs
+--- a/src/bin/profile_era_commit_split.rs
++++ b/src/bin/profile_era_commit_split.rs
+@@ -1,11 +1,11 @@
+ use std::hint::black_box;
+ use std::time::Instant;
+ 
+-use agnostir::{
++use ark_secp256k1::Fr as SecpScalar;
++use era_codes::{
+     BrakedownCode, BrakedownParams, EraCode, ErrorCorrectingCode, FieldElement,
+     blake3_merkle_commit_interleaved, random_permutation,
+ };
+-use ark_secp256k1::Fr as SecpScalar;
+ use rand::{SeedableRng, rngs::SmallRng};
+ use rayon::prelude::*;
+ 
+diff --git a/src/bin/profile_era_steps.rs b/src/bin/profile_era_steps.rs
+--- a/src/bin/profile_era_steps.rs
++++ b/src/bin/profile_era_steps.rs
+@@ -1,9 +1,9 @@
+ use std::hint::black_box;
+ 
+-use agnostir::{
++use ark_secp256k1::Fr as SecpScalar;
++use era_codes::{
+     BrakedownCode, BrakedownParams, EraCode, ErrorCorrectingCode, FieldElement, random_permutation,
+ };
+-use ark_secp256k1::Fr as SecpScalar;
+ use rand::{SeedableRng, rngs::SmallRng};
+ 
+ fn era_inner_params_normal(k_log: u32) -> (f64, f64, usize, usize) {
+diff --git a/src/commit/codes/era.rs b/src/commit/codes/era.rs
+--- a/src/commit/codes/era.rs
++++ b/src/commit/codes/era.rs
+@@ -40,7 +40,7 @@
+ fn chunk_len_override() -> Option<usize> {
+     static OVERRIDE: OnceLock<Option<usize>> = OnceLock::new();
+     *OVERRIDE.get_or_init(|| {
+-        std::env::var("AGNOSTIR_CHUNK_LEN")
++        std::env::var("ERA_CHUNK_LEN")
+             .ok()
+             .and_then(|value| value.parse::<usize>().ok())
+             .filter(|&value| value > 0)
+diff --git a/src/iopp_experiment.rs b/src/iopp_experiment.rs
+--- a/src/iopp_experiment.rs
++++ b/src/iopp_experiment.rs
+@@ -75,6 +75,7 @@
+ impl ExperimentConfig {
+     #[must_use]
+     pub fn code_id(self, kind: CodeKind) -> [u8; 32] {
++        // Setup identity is part of the wire format, independent of the crate name.
+         let mut h = blake3::Hasher::new_derive_key("agnostir experimental code setup v3");
+         h.update(kind.name().as_bytes());
+         if kind == CodeKind::Brakedown {
+diff --git a/src/optimized_era.rs b/src/optimized_era.rs
+--- a/src/optimized_era.rs
++++ b/src/optimized_era.rs
+@@ -200,7 +200,7 @@
+     ) -> Vec<C::Alphabet> {
+         debug_assert!(self.validate_parameters());
+ 
+-        let profiling = std::env::var("AGNOSTIR_PROFILE_ENCODE_NAIVE").is_ok();
++        let profiling = std::env::var("ERA_PROFILE_ENCODE_NAIVE").is_ok();
+         let mut t_encode_segments = 0.0f64;
+         let mut t_first_perm_mul = 0.0f64;
+         let mut t_first_prefix = 0.0f64;
+@@ -674,7 +674,7 @@
+ fn chunk_len_override() -> Option<usize> {
+     static OVERRIDE: OnceLock<Option<usize>> = OnceLock::new();
+     *OVERRIDE.get_or_init(|| {
+-        std::env::var("AGNOSTIR_CHUNK_LEN")
++        std::env::var("ERA_CHUNK_LEN")
+             .ok()
+             .and_then(|value| value.parse::<usize>().ok())
+             .filter(|&value| value > 0)
+diff --git a/src/proof.rs b/src/proof.rs
+--- a/src/proof.rs
++++ b/src/proof.rs
+@@ -54,6 +54,7 @@
+ 
+ impl<'a> Channel<'a> {
+     pub fn new(domain: &[u8], input: Option<&'a [u8]>) -> Self {
++        // Wire-format compatibility: keep this domain fixed for reference proofs.
+         let mut channel = Self {
+             state: blake3::Hasher::new_derive_key("agnostir Fiat-Shamir v1"),
+             input,

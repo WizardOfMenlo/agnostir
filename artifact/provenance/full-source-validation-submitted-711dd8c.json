@@ -1,0 +1,16 @@
+{
+  "submitted_revision": "711dd8ccf62c02925e9a53811db89ba30e55169b",
+  "no_new_full_size_run": true,
+  "checks": {
+    "table4": {
+      "original_files": 104,
+      "patch_applies": true,
+      "resulting_hashes_and_executable_modes_match": true
+    },
+    "table6": {
+      "original_files": 114,
+      "patch_applies": true,
+      "resulting_hashes_and_executable_modes_match": true
+    }
+  }
+}

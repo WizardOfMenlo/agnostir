@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/hypercube.rs.
+// Local changes: Upstream implementation retained; attribution added locally.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 use std::ops::{Deref, DerefMut};
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]

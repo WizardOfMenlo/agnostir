@@ -1,0 +1,2954 @@
+{
+  "reference": {
+    "schema_version": 1,
+    "paper": "ASIACRYPT2026 submitted LLNCS paper, AppendixD and Table1",
+    "sources": [
+      "AgnosSTIR/sections/intro.tex:185-194",
+      "AgnosSTIR/sections/evaluation.tex:116-140,226-251,320-330",
+      "artifact/expected-proofs.json"
+    ],
+    "table1": {
+      "base_distances": [
+        0.001,
+        0.003,
+        0.01,
+        0.03
+      ],
+      "repetitions": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        16,
+        25,
+        50,
+        100
+      ],
+      "values": [
+        [
+          0.2252,
+          0.3212,
+          0.3806,
+          0.4659,
+          0.5292,
+          0.6478,
+          0.7378,
+          0.8351,
+          0.8925
+        ],
+        [
+          0.2272,
+          0.3234,
+          0.3882,
+          0.4766,
+          0.5414,
+          0.6611,
+          0.7506,
+          0.8458,
+          0.9011
+        ],
+        [
+          0.2293,
+          0.3257,
+          0.3968,
+          0.4906,
+          0.5579,
+          0.6798,
+          0.7686,
+          0.8609,
+          0.9129
+        ],
+        [
+          0.2311,
+          0.3278,
+          0.4034,
+          0.5039,
+          0.5746,
+          0.6995,
+          0.7877,
+          0.8764,
+          0.9247
+        ]
+      ],
+      "security_bits": 100,
+      "field_log": 256,
+      "message_log": 20,
+      "base_inverse_rate": 1.1,
+      "printed_decimals": 4,
+      "printing_rule": "floor to printed_decimals"
+    },
+    "table3": [
+      {
+        "code": "era",
+        "message_log": 22,
+        "eta": 6,
+        "queries": 836,
+        "proof_bytes": 4010824,
+        "proof_sha256": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+        "commit_ms": 547.936,
+        "prove_ms": 404.666,
+        "verify_ms": 61.858
+      },
+      {
+        "code": "basefold",
+        "message_log": 22,
+        "eta": 6,
+        "queries": 927,
+        "proof_bytes": 4177416,
+        "proof_sha256": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+        "commit_ms": 432.036,
+        "prove_ms": 410.508,
+        "verify_ms": 30.499
+      },
+      {
+        "code": "brakedown",
+        "message_log": 22,
+        "eta": 6,
+        "queries": 1974,
+        "proof_bytes": 6438728,
+        "proof_sha256": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+        "commit_ms": 1012.292,
+        "prove_ms": 421.097,
+        "verify_ms": 147.11
+      },
+      {
+        "code": "ea",
+        "message_log": 22,
+        "eta": 6,
+        "queries": 1974,
+        "proof_bytes": 6443944,
+        "proof_sha256": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+        "commit_ms": 6696.191,
+        "prove_ms": 409.794,
+        "verify_ms": 811.055
+      }
+    ],
+    "table4": [
+      {
+        "code": "era",
+        "message_log": 28,
+        "eta": 8,
+        "queries": 816,
+        "proof_bytes": 40541384,
+        "proof_sha256": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+        "commit_ms": 29575,
+        "prove_ms": 18132,
+        "verify_ms": 1046.157,
+        "block_length": 4404016,
+        "distance": 0.225055
+      },
+      {
+        "code": "basefold",
+        "message_log": 28,
+        "eta": 9,
+        "queries": 1033,
+        "proof_bytes": 33989320,
+        "proof_sha256": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+        "commit_ms": 17193,
+        "prove_ms": 18089,
+        "verify_ms": 232.447,
+        "block_length": 1048576,
+        "distance": 0.182429
+      },
+      {
+        "code": "brakedown",
+        "message_log": 28,
+        "eta": 9,
+        "queries": 1974,
+        "proof_bytes": 49624040,
+        "proof_sha256": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+        "commit_ms": 86297,
+        "prove_ms": 18200,
+        "verify_ms": 1367.456,
+        "block_length": 1048576,
+        "distance": 0.1
+      },
+      {
+        "code": "ea",
+        "message_log": 28,
+        "eta": 9,
+        "queries": 1974,
+        "proof_bytes": 49622792,
+        "proof_sha256": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+        "commit_ms": 937552,
+        "prove_ms": 18172,
+        "verify_ms": 10610.487,
+        "block_length": 1048576,
+        "distance": 0.1
+      }
+    ],
+    "table6": [
+      {
+        "code": "era-corrected",
+        "message_log": 28,
+        "eta": 6,
+        "queries": 888,
+        "proof_bytes": 3622568,
+        "proof_sha256": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+        "commit_ms": 25987,
+        "prove_ms": 57531,
+        "verify_ms": 38.495,
+        "terminal_queries": 156,
+        "output_log": 21,
+        "output_log_rate": 3,
+        "terminal_log": 11,
+        "index_rows": 39,
+        "online_rows": 23,
+        "block_length": 17791524,
+        "distance": 0.216292,
+        "base_parameters": {
+          "alpha": 0.017,
+          "inverse_rate": 1.03,
+          "cn": 9,
+          "dn": 20,
+          "base_case": "zero-pad"
+        }
+      },
+      {
+        "code": "basefold-local",
+        "message_log": 28,
+        "eta": 4,
+        "queries": 1290,
+        "proof_bytes": 6004040,
+        "proof_sha256": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+        "commit_ms": 18767,
+        "prove_ms": 18579,
+        "verify_ms": 56.703,
+        "terminal_log": 12,
+        "block_length": 33554432,
+        "distance": 0.154398
+      }
+    ],
+    "table5": {
+      "era": {
+        "proof_kb": 4013.728,
+        "field_elements": 72418,
+        "hashes": 53011,
+        "eta": 64,
+        "k_exponents": [
+          26,
+          25
+        ],
+        "basefold_inverse_rate": 8,
+        "era_inverse_rate": 4.84,
+        "era_distance": 0.221817,
+        "basefold_distance": 0.742531,
+        "terminal_message_exp": 12
+      },
+      "basefold": {
+        "proof_kb": 9846.56,
+        "field_elements": 82233,
+        "hashes": 225472,
+        "eta": 32,
+        "k0_exp": 27,
+        "basefold_inverse_rate": 2,
+        "basefold_distance": 0.152454,
+        "terminal_message_exp": 12
+      }
+    },
+    "figure7": [
+      {
+        "message_log": 24,
+        "baseline_kb": 3376.288,
+        "historical_era_kb": 2524.096,
+        "corrected_era_kb": 5362.784
+      },
+      {
+        "message_log": 26,
+        "baseline_kb": 4507.392,
+        "historical_era_kb": 2879.008,
+        "corrected_era_kb": 2937.408
+      },
+      {
+        "message_log": 28,
+        "baseline_kb": 5917.856,
+        "historical_era_kb": 3300.576,
+        "corrected_era_kb": 3341.504
+      },
+      {
+        "message_log": 30,
+        "baseline_kb": 7668.16,
+        "historical_era_kb": 3673.856,
+        "corrected_era_kb": 3690.016
+      },
+      {
+        "message_log": 32,
+        "baseline_kb": 9846.56,
+        "historical_era_kb": 4008.864,
+        "corrected_era_kb": 4013.728
+      }
+    ],
+    "search": {
+      "base_candidates": 4973,
+      "joint_candidates": 2640,
+      "base_groups": 68,
+      "memory_budget_gib": 112,
+      "threads": 16,
+      "message_log": 28
+    },
+    "figure7_correction": "All historical ERA candidates use equal-size input/output chains, outside the strict-shrink construction. Current corrected values use the strict chain generator; not actual serialized proof lengths."
+  },
+  "measurements": {
+    "table3": {
+      "directory": "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/container-validation/validation/paper22",
+      "mode": "saved reference evidence",
+      "rows": [
+        {
+          "code": "era",
+          "message_log": 22,
+          "eta": 6,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/container-validation/validation/paper22/interleaved-era.csv"
+          ],
+          "queries": 836,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+          "proof_bytes": 4010824,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 547.936,
+              "observed": 547.935969,
+              "difference": -3.100000003541936e-05,
+              "ratio": 0.9999999434240494
+            },
+            "prove_ms": {
+              "paper": 404.666,
+              "observed": 404.666247,
+              "difference": 0.00024700000000166256,
+              "ratio": 1.0000006103799182
+            },
+            "verify_ms": {
+              "paper": 61.858,
+              "observed": 61.857978,
+              "difference": -2.199999999419333e-05,
+              "ratio": 0.9999996443467297
+            }
+          },
+          "total_prover_ms": 952.602216,
+          "expected": {
+            "code": "era",
+            "message_log": 22,
+            "eta": 6,
+            "queries": 836,
+            "proof_bytes": 4010824,
+            "proof_sha256": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+            "commit_ms": 547.936,
+            "prove_ms": 404.666,
+            "verify_ms": 61.858
+          }
+        },
+        {
+          "code": "basefold",
+          "message_log": 22,
+          "eta": 6,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/container-validation/validation/paper22/interleaved-basefold.csv"
+          ],
+          "queries": 927,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+          "proof_bytes": 4177416,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 432.036,
+              "observed": 432.036329,
+              "difference": 0.00032900000002200613,
+              "ratio": 1.000000761510615
+            },
+            "prove_ms": {
+              "paper": 410.508,
+              "observed": 410.50841,
+              "difference": 0.00041000000004487447,
+              "ratio": 1.000000998762509
+            },
+            "verify_ms": {
+              "paper": 30.499,
+              "observed": 30.498526,
+              "difference": -0.00047400000000052955,
+              "ratio": 0.9999844585068363
+            }
+          },
+          "total_prover_ms": 842.544739,
+          "expected": {
+            "code": "basefold",
+            "message_log": 22,
+            "eta": 6,
+            "queries": 927,
+            "proof_bytes": 4177416,
+            "proof_sha256": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+            "commit_ms": 432.036,
+            "prove_ms": 410.508,
+            "verify_ms": 30.499
+          }
+        },
+        {
+          "code": "brakedown",
+          "message_log": 22,
+          "eta": 6,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/container-validation/validation/paper22/interleaved-brakedown.csv"
+          ],
+          "queries": 1974,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+          "proof_bytes": 6438728,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 1012.292,
+              "observed": 1012.292349,
+              "difference": 0.00034899999991466757,
+              "ratio": 1.0000003447621832
+            },
+            "prove_ms": {
+              "paper": 421.097,
+              "observed": 421.096703,
+              "difference": -0.00029699999998911153,
+              "ratio": 0.9999992946993211
+            },
+            "verify_ms": {
+              "paper": 147.11,
+              "observed": 147.11015,
+              "difference": 0.00014999999999076863,
+              "ratio": 1.0000010196451634
+            }
+          },
+          "total_prover_ms": 1433.389052,
+          "expected": {
+            "code": "brakedown",
+            "message_log": 22,
+            "eta": 6,
+            "queries": 1974,
+            "proof_bytes": 6438728,
+            "proof_sha256": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+            "commit_ms": 1012.292,
+            "prove_ms": 421.097,
+            "verify_ms": 147.11
+          }
+        },
+        {
+          "code": "ea",
+          "message_log": 22,
+          "eta": 6,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/container-validation/validation/paper22/interleaved-ea.csv"
+          ],
+          "queries": 1974,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+          "proof_bytes": 6443944,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 6696.191,
+              "observed": 6696.191317,
+              "difference": 0.0003169999999954598,
+              "ratio": 1.000000047340346
+            },
+            "prove_ms": {
+              "paper": 409.794,
+              "observed": 409.793806,
+              "difference": -0.00019399999996494444,
+              "ratio": 0.9999995265914094
+            },
+            "verify_ms": {
+              "paper": 811.055,
+              "observed": 811.055229,
+              "difference": 0.0002290000001039516,
+              "ratio": 1.0000002823482996
+            }
+          },
+          "total_prover_ms": 7105.9851229999995,
+          "expected": {
+            "code": "ea",
+            "message_log": 22,
+            "eta": 6,
+            "queries": 1974,
+            "proof_bytes": 6443944,
+            "proof_sha256": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+            "commit_ms": 6696.191,
+            "prove_ms": 409.794,
+            "verify_ms": 811.055
+          }
+        }
+      ],
+      "timing_policy": "Timings are displayed with differences/ratios, not exact-match assertions."
+    },
+    "table4": {
+      "directory": "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/interleaved28",
+      "mode": "saved reference evidence",
+      "rows": [
+        {
+          "code": "era",
+          "message_log": 28,
+          "eta": 8,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/interleaved28/interleaved-era-n28-eta8/timings.csv"
+          ],
+          "queries": 816,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+          "proof_bytes": 40541384,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 29575,
+              "observed": 29574.649361,
+              "difference": -0.3506390000002284,
+              "ratio": 0.9999881440743872
+            },
+            "prove_ms": {
+              "paper": 18132,
+              "observed": 18131.908697,
+              "difference": -0.09130300000106217,
+              "ratio": 0.9999949645378337
+            },
+            "verify_ms": {
+              "paper": 1046.157,
+              "observed": 1046.156904,
+              "difference": -9.599999998499698e-05,
+              "ratio": 0.9999999082355707
+            }
+          },
+          "total_prover_ms": 47706.558057999995,
+          "expected": {
+            "code": "era",
+            "message_log": 28,
+            "eta": 8,
+            "queries": 816,
+            "proof_bytes": 40541384,
+            "proof_sha256": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+            "commit_ms": 29575,
+            "prove_ms": 18132,
+            "verify_ms": 1046.157,
+            "block_length": 4404016,
+            "distance": 0.225055
+          }
+        },
+        {
+          "code": "basefold",
+          "message_log": 28,
+          "eta": 9,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/interleaved28/interleaved-basefold-n28-eta9/timings.csv"
+          ],
+          "queries": 1033,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+          "proof_bytes": 33989320,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 17193,
+              "observed": 17192.985125,
+              "difference": -0.0148750000007567,
+              "ratio": 0.9999991348223114
+            },
+            "prove_ms": {
+              "paper": 18089,
+              "observed": 18089.127463,
+              "difference": 0.12746300000071642,
+              "ratio": 1.0000070464370612
+            },
+            "verify_ms": {
+              "paper": 232.447,
+              "observed": 232.446815,
+              "difference": -0.00018500000001608896,
+              "ratio": 0.9999992041196487
+            }
+          },
+          "total_prover_ms": 35282.112588,
+          "expected": {
+            "code": "basefold",
+            "message_log": 28,
+            "eta": 9,
+            "queries": 1033,
+            "proof_bytes": 33989320,
+            "proof_sha256": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+            "commit_ms": 17193,
+            "prove_ms": 18089,
+            "verify_ms": 232.447,
+            "block_length": 1048576,
+            "distance": 0.182429
+          }
+        },
+        {
+          "code": "brakedown",
+          "message_log": 28,
+          "eta": 9,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/interleaved28/interleaved-brakedown-n28-eta9/timings.csv"
+          ],
+          "queries": 1974,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+          "proof_bytes": 49624040,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 86297,
+              "observed": 86296.566319,
+              "difference": -0.43368099999497645,
+              "ratio": 0.9999949745529972
+            },
+            "prove_ms": {
+              "paper": 18200,
+              "observed": 18199.710203,
+              "difference": -0.28979700000127195,
+              "ratio": 0.999984077087912
+            },
+            "verify_ms": {
+              "paper": 1367.456,
+              "observed": 1367.456387,
+              "difference": 0.00038700000004610047,
+              "ratio": 1.0000002830072778
+            }
+          },
+          "total_prover_ms": 104496.276522,
+          "expected": {
+            "code": "brakedown",
+            "message_log": 28,
+            "eta": 9,
+            "queries": 1974,
+            "proof_bytes": 49624040,
+            "proof_sha256": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+            "commit_ms": 86297,
+            "prove_ms": 18200,
+            "verify_ms": 1367.456,
+            "block_length": 1048576,
+            "distance": 0.1
+          }
+        },
+        {
+          "code": "ea",
+          "message_log": 28,
+          "eta": 9,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/interleaved28/interleaved-ea-n28-eta9/timings.csv"
+          ],
+          "queries": 1974,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+          "proof_bytes": 49622792,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 937552,
+              "observed": 937551.700193,
+              "difference": -0.29980699997395277,
+              "ratio": 0.9999996802236036
+            },
+            "prove_ms": {
+              "paper": 18172,
+              "observed": 18171.614771,
+              "difference": -0.3852289999995264,
+              "ratio": 0.9999788009575171
+            },
+            "verify_ms": {
+              "paper": 10610.487,
+              "observed": 10610.486717,
+              "difference": -0.0002829999993991805,
+              "ratio": 0.9999999733282743
+            }
+          },
+          "total_prover_ms": 955723.314964,
+          "expected": {
+            "code": "ea",
+            "message_log": 28,
+            "eta": 9,
+            "queries": 1974,
+            "proof_bytes": 49622792,
+            "proof_sha256": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+            "commit_ms": 937552,
+            "prove_ms": 18172,
+            "verify_ms": 10610.487,
+            "block_length": 1048576,
+            "distance": 0.1
+          }
+        }
+      ],
+      "timing_policy": "Timings are displayed with differences/ratios, not exact-match assertions."
+    },
+    "table6": {
+      "directory": "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/codeswitch28",
+      "mode": "saved reference evidence",
+      "rows": [
+        {
+          "code": "era-corrected",
+          "message_log": 28,
+          "eta": 6,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/codeswitch28/era-codeswitch-n28-eta6/timings.csv"
+          ],
+          "output_log": 21,
+          "output_log_rate": 3,
+          "terminal_log": 11,
+          "index_rows": 39,
+          "online_rows": 23,
+          "queries": 888,
+          "terminal_queries": 156,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+          "proof_bytes": 3622568,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 25987,
+              "observed": 25987.198852,
+              "difference": 0.19885200000135228,
+              "ratio": 1.0000076519798362
+            },
+            "prove_ms": {
+              "paper": 57531,
+              "observed": 57530.584813,
+              "difference": -0.4151869999986957,
+              "ratio": 0.9999927832472928
+            },
+            "verify_ms": {
+              "paper": 38.495,
+              "observed": 38.494849,
+              "difference": -0.0001509999999953493,
+              "ratio": 0.9999960774126511
+            }
+          },
+          "total_prover_ms": 83517.783665,
+          "expected": {
+            "code": "era-corrected",
+            "message_log": 28,
+            "eta": 6,
+            "queries": 888,
+            "proof_bytes": 3622568,
+            "proof_sha256": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+            "commit_ms": 25987,
+            "prove_ms": 57531,
+            "verify_ms": 38.495,
+            "terminal_queries": 156,
+            "output_log": 21,
+            "output_log_rate": 3,
+            "terminal_log": 11,
+            "index_rows": 39,
+            "online_rows": 23,
+            "block_length": 17791524,
+            "distance": 0.216292,
+            "base_parameters": {
+              "alpha": 0.017,
+              "inverse_rate": 1.03,
+              "cn": 9,
+              "dn": 20,
+              "base_case": "zero-pad"
+            }
+          }
+        },
+        {
+          "code": "basefold-local",
+          "message_log": 28,
+          "eta": 4,
+          "samples": 1,
+          "source": "saved reference evidence; no benchmark rerun",
+          "csv_paths": [
+            "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/package-final-validation/evidence/codeswitch28/basefold-local-n28-eta4/timings.csv"
+          ],
+          "terminal_log": 12,
+          "queries": 1290,
+          "hash_check": "recorded SHA-256 compared; compact evidence omits proof payload",
+          "proof_sha256": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+          "proof_bytes": 6004040,
+          "timings_ms": {
+            "commit_ms": {
+              "paper": 18767,
+              "observed": 18767.194725,
+              "difference": 0.19472500000119908,
+              "ratio": 1.0000103759258274
+            },
+            "prove_ms": {
+              "paper": 18579,
+              "observed": 18578.576973,
+              "difference": -0.42302700000072946,
+              "ratio": 0.9999772309058614
+            },
+            "verify_ms": {
+              "paper": 56.703,
+              "observed": 56.703346,
+              "difference": 0.00034600000000040154,
+              "ratio": 1.0000061019699134
+            }
+          },
+          "total_prover_ms": 37345.771698,
+          "expected": {
+            "code": "basefold-local",
+            "message_log": 28,
+            "eta": 4,
+            "queries": 1290,
+            "proof_bytes": 6004040,
+            "proof_sha256": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+            "commit_ms": 18767,
+            "prove_ms": 18579,
+            "verify_ms": 56.703,
+            "terminal_log": 12,
+            "block_length": 33554432,
+            "distance": 0.154398
+          }
+        }
+      ],
+      "timing_policy": "Timings are displayed with differences/ratios, not exact-match assertions."
+    }
+  },
+  "errors": [],
+  "reference_sha256": "a6ae616edc24b1e27df65420bf3c57e651bd346e779dbbb075a9b9192baf7cb5",
+  "reproduction_script_sha256": "92f33960afdc06acbcb8f281acf0bf5f89f00f9561c1957de6abb4d14245e5d6",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "table1": [
+    {
+      "base_distance": 0.001,
+      "repetition": 4,
+      "paper": 0.2252,
+      "regenerated": 0.22527694637389947,
+      "printed": "0.2252",
+      "log_block_length": 22.137503523749935
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 5,
+      "paper": 0.3212,
+      "regenerated": 0.3212781439493154,
+      "printed": "0.3212",
+      "log_block_length": 22.459431618637296
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 6,
+      "paper": 0.3806,
+      "regenerated": 0.38063695768629646,
+      "printed": "0.3806",
+      "log_block_length": 22.722466024471093
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 8,
+      "paper": 0.4659,
+      "regenerated": 0.4659127718808884,
+      "printed": "0.4659",
+      "log_block_length": 23.137503523749935
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 10,
+      "paper": 0.5292,
+      "regenerated": 0.5292482575508476,
+      "printed": "0.5292",
+      "log_block_length": 23.459431618637296
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 16,
+      "paper": 0.6478,
+      "regenerated": 0.6478862282115915,
+      "printed": "0.6478",
+      "log_block_length": 24.137503523749935
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 25,
+      "paper": 0.7378,
+      "regenerated": 0.7378384965461721,
+      "printed": "0.7378",
+      "log_block_length": 24.781359713524658
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 50,
+      "paper": 0.8351,
+      "regenerated": 0.8351657320738264,
+      "printed": "0.8351",
+      "log_block_length": 25.781359713524658
+    },
+    {
+      "base_distance": 0.001,
+      "repetition": 100,
+      "paper": 0.8925,
+      "regenerated": 0.8925884216635599,
+      "printed": "0.8925",
+      "log_block_length": 26.781359713524658
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 4,
+      "paper": 0.2272,
+      "regenerated": 0.22725848668537707,
+      "printed": "0.2272",
+      "log_block_length": 22.137503523749935
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 5,
+      "paper": 0.3234,
+      "regenerated": 0.32349048584869206,
+      "printed": "0.3234",
+      "log_block_length": 22.459431618637296
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 6,
+      "paper": 0.3882,
+      "regenerated": 0.3882132688041414,
+      "printed": "0.3882",
+      "log_block_length": 22.722466024471093
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 8,
+      "paper": 0.4766,
+      "regenerated": 0.4766203091243439,
+      "printed": "0.4766",
+      "log_block_length": 23.137503523749935
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 10,
+      "paper": 0.5414,
+      "regenerated": 0.5414193404272162,
+      "printed": "0.5414",
+      "log_block_length": 23.459431618637296
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 16,
+      "paper": 0.6611,
+      "regenerated": 0.6611680507227004,
+      "printed": "0.6611",
+      "log_block_length": 24.137503523749935
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 25,
+      "paper": 0.7506,
+      "regenerated": 0.7506009305439565,
+      "printed": "0.7506",
+      "log_block_length": 24.781359713524658
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 50,
+      "paper": 0.8458,
+      "regenerated": 0.8458794308408843,
+      "printed": "0.8458",
+      "log_block_length": 25.781359713524658
+    },
+    {
+      "base_distance": 0.003,
+      "repetition": 100,
+      "paper": 0.9011,
+      "regenerated": 0.9011505224383114,
+      "printed": "0.9011",
+      "log_block_length": 26.781359713524658
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 4,
+      "paper": 0.2293,
+      "regenerated": 0.22930914901563076,
+      "printed": "0.2293",
+      "log_block_length": 22.137503523749935
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 5,
+      "paper": 0.3257,
+      "regenerated": 0.32577267235590657,
+      "printed": "0.3257",
+      "log_block_length": 22.459431618637296
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 6,
+      "paper": 0.3968,
+      "regenerated": 0.3968819643501321,
+      "printed": "0.3968",
+      "log_block_length": 22.722466024471093
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 8,
+      "paper": 0.4906,
+      "regenerated": 0.49061730702200235,
+      "printed": "0.4906",
+      "log_block_length": 23.137503523749935
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 10,
+      "paper": 0.5579,
+      "regenerated": 0.5579776872968338,
+      "printed": "0.5579",
+      "log_block_length": 23.459431618637296
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 16,
+      "paper": 0.6798,
+      "regenerated": 0.679846688497265,
+      "printed": "0.6798",
+      "log_block_length": 24.137503523749935
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 25,
+      "paper": 0.7686,
+      "regenerated": 0.7686667017199491,
+      "printed": "0.7686",
+      "log_block_length": 24.781359713524658
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 50,
+      "paper": 0.8609,
+      "regenerated": 0.8609145916199561,
+      "printed": "0.8609",
+      "log_block_length": 25.781359713524658
+    },
+    {
+      "base_distance": 0.01,
+      "repetition": 100,
+      "paper": 0.9129,
+      "regenerated": 0.9129512024107301,
+      "printed": "0.9129",
+      "log_block_length": 26.781359713524658
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 4,
+      "paper": 0.2311,
+      "regenerated": 0.23115654588894033,
+      "printed": "0.2311",
+      "log_block_length": 22.137503523749935
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 5,
+      "paper": 0.3278,
+      "regenerated": 0.3278227327303806,
+      "printed": "0.3278",
+      "log_block_length": 22.459431618637296
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 6,
+      "paper": 0.4034,
+      "regenerated": 0.40340770080794836,
+      "printed": "0.4034",
+      "log_block_length": 22.722466024471093
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 8,
+      "paper": 0.5039,
+      "regenerated": 0.5039413166607309,
+      "printed": "0.5039",
+      "log_block_length": 23.137503523749935
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 10,
+      "paper": 0.5746,
+      "regenerated": 0.5746920062760741,
+      "printed": "0.5746",
+      "log_block_length": 23.459431618637296
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 16,
+      "paper": 0.6995,
+      "regenerated": 0.699531914887391,
+      "printed": "0.6995",
+      "log_block_length": 24.137503523749935
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 25,
+      "paper": 0.7877,
+      "regenerated": 0.7877811778223038,
+      "printed": "0.7877",
+      "log_block_length": 24.781359713524658
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 50,
+      "paper": 0.8764,
+      "regenerated": 0.8764949199278893,
+      "printed": "0.8764",
+      "log_block_length": 25.781359713524658
+    },
+    {
+      "base_distance": 0.03,
+      "repetition": 100,
+      "paper": 0.9247,
+      "regenerated": 0.924776172989405,
+      "printed": "0.9247",
+      "log_block_length": 26.781359713524658
+    }
+  ],
+  "analytical": {
+    "table5": {
+      "era": {
+        "proof_kb": 4013.728,
+        "field_elements": 72418.0,
+        "hashes": 53011,
+        "eta": 64,
+        "k_exponents": [
+          26,
+          25
+        ],
+        "basefold_inverse_rate": 8,
+        "basefold_distance": 0.742531,
+        "era_inverse_rate": 4.84,
+        "era_distance": 0.221817,
+        "terminal_message_exp": 12
+      },
+      "basefold": {
+        "proof_kb": 9846.560000000001,
+        "field_elements": 82233,
+        "hashes": 225472,
+        "eta": 32,
+        "k0_exp": 27,
+        "basefold_inverse_rate": 2,
+        "basefold_distance": 0.152454,
+        "terminal_message_exp": 12
+      }
+    },
+    "figure7": [
+      {
+        "message_log": 24,
+        "baseline_kb": 3376.288,
+        "historical_era_kb": 2524.096,
+        "corrected_era_kb": 5362.784,
+        "difference_kb": 2838.6879999999996,
+        "historical_chain": [
+          19,
+          19
+        ],
+        "corrected_chain": [
+          20,
+          19
+        ],
+        "historical_eta": 32,
+        "corrected_eta": 16,
+        "historical_satisfies_strict_shrink": false
+      },
+      {
+        "message_log": 26,
+        "baseline_kb": 4507.392,
+        "historical_era_kb": 2879.008,
+        "corrected_era_kb": 2937.408,
+        "difference_kb": 58.40000000000009,
+        "historical_chain": [
+          21,
+          21
+        ],
+        "corrected_chain": [
+          21,
+          20
+        ],
+        "historical_eta": 32,
+        "corrected_eta": 32,
+        "historical_satisfies_strict_shrink": false
+      },
+      {
+        "message_log": 28,
+        "baseline_kb": 5917.856,
+        "historical_era_kb": 3300.576,
+        "corrected_era_kb": 3341.504,
+        "difference_kb": 40.927999999999884,
+        "historical_chain": [
+          23,
+          23
+        ],
+        "corrected_chain": [
+          23,
+          22
+        ],
+        "historical_eta": 32,
+        "corrected_eta": 32,
+        "historical_satisfies_strict_shrink": false
+      },
+      {
+        "message_log": 30,
+        "baseline_kb": 7668.16,
+        "historical_era_kb": 3673.8559999999998,
+        "corrected_era_kb": 3690.016,
+        "difference_kb": 16.16000000000031,
+        "historical_chain": [
+          24,
+          24
+        ],
+        "corrected_chain": [
+          24,
+          23
+        ],
+        "historical_eta": 64,
+        "corrected_eta": 64,
+        "historical_satisfies_strict_shrink": false
+      },
+      {
+        "message_log": 32,
+        "baseline_kb": 9846.560000000001,
+        "historical_era_kb": 4008.864,
+        "corrected_era_kb": 4013.728,
+        "difference_kb": 4.864000000000033,
+        "historical_chain": [
+          26,
+          26
+        ],
+        "corrected_chain": [
+          26,
+          25
+        ],
+        "historical_eta": 64,
+        "corrected_eta": 64,
+        "historical_satisfies_strict_shrink": false
+      }
+    ],
+    "cache_sha256": "9b2a9be207986ae62fdda1e6b62a16de3b0494eed9e63359a4ea48f144069491",
+    "current_script_sha256": "9fa3eed035cc1e7c9d92a78f80846d062dfc4572d227ef98752d439b58fd81cd",
+    "legacy_script_sha256": "b52e46b064ca5493ae680e6823999fe1bd727109c6b3a18cf2a2e2e9813ac462",
+    "search_parameters": {
+      "min_k_exp": 19,
+      "final_message_exp": 12,
+      "eta_exponents": [
+        4,
+        14
+      ],
+      "codeswitch_count": 1,
+      "era_repetitions": [
+        4,
+        16
+      ],
+      "basefold_inverse_rates": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "fixed_initial_repetition": 4,
+      "initial_inverse_rate": 4.84,
+      "budget_scale": 1.0,
+      "query_security_bits": 100,
+      "conjecture": false
+    },
+    "scope": "Historical analytical model and cached distances; not serialized proof lengths. All historical ERA points use equal-size chains outside the stated strict-shrink construction. e508d24 is an exact recoverable reproducer, not a proven original producer revision."
+  },
+  "parameter_selections": {
+    "table4": {
+      "era": {
+        "best": {
+          "protocol": "interleaved-era",
+          "message_log": 28,
+          "eta": 8,
+          "row_log": 20,
+          "queries": 816,
+          "estimated_proof_bytes": 40541941.892282516,
+          "estimated_live_bytes": 63036621960,
+          "block_length": 4404016,
+          "distance": 0.225055,
+          "numerical_distance": 0.22505519315556463,
+          "code_storage_bytes": 652248200,
+          "distance_details": {
+            "base_distance": 0.0009,
+            "c": 1.0724397271648918,
+            "gamma": 5.7298522531913666e-05,
+            "delta": 0.22505519315556463,
+            "delta1": 0.262037901345151,
+            "d1_at_delta1": 0.02370674237434084,
+            "delta2": 0.22505519315556463,
+            "critical_point": [
+              0.05262183242339815,
+              0.12411596899722865,
+              0.22505519315556463
+            ],
+            "scope": "numerical CalcDist candidate; no certified all-roots isolation"
+          },
+          "estimated_peak_with_margin_bytes": 72492115254
+        },
+        "candidates_checked": 2,
+        "rejected": 13
+      },
+      "basefold": {
+        "best": {
+          "protocol": "interleaved-basefold",
+          "message_log": 28,
+          "eta": 9,
+          "row_log": 19,
+          "queries": 1033,
+          "estimated_proof_bytes": 33997083.196854144,
+          "estimated_live_bytes": 43050336192,
+          "block_length": 1048576,
+          "distance": 0.182429,
+          "numerical_distance": 0.1824299969367832,
+          "code_storage_bytes": 33554368,
+          "distance_details": {},
+          "estimated_peak_with_margin_bytes": 49507886621
+        },
+        "candidates_checked": 15,
+        "rejected": 0
+      },
+      "brakedown": {
+        "best": {
+          "protocol": "interleaved-brakedown",
+          "message_log": 28,
+          "eta": 9,
+          "row_log": 19,
+          "queries": 1974,
+          "estimated_proof_bytes": 49607396.0726656,
+          "estimated_live_bytes": 43943720456,
+          "block_length": 1048576,
+          "distance": 0.1,
+          "numerical_distance": 0.1,
+          "code_storage_bytes": 926938632,
+          "distance_details": {
+            "base_rs_dimensions": [
+              35,
+              70
+            ]
+          },
+          "estimated_peak_with_margin_bytes": 50535278525
+        },
+        "candidates_checked": 14,
+        "rejected": 1
+      },
+      "ea": {
+        "best": {
+          "protocol": "interleaved-ea",
+          "message_log": 28,
+          "eta": 9,
+          "row_log": 19,
+          "queries": 1974,
+          "estimated_proof_bytes": 49607396.0726656,
+          "estimated_live_bytes": 52076478464,
+          "block_length": 1048576,
+          "distance": 0.1,
+          "numerical_distance": 0.1,
+          "code_storage_bytes": 9059696640,
+          "distance_details": {
+            "scope": "EA distance 0.1 is the inherited conjecture"
+          },
+          "estimated_peak_with_margin_bytes": 59887950234
+        },
+        "candidates_checked": 15,
+        "rejected": 0
+      }
+    },
+    "table6": {
+      "era": {
+        "protocol": "era-codeswitch",
+        "message_log": 28,
+        "eta": 6,
+        "row_log": 22,
+        "output_log": 21,
+        "output_log_rate": 3,
+        "terminal_log": 11,
+        "queries": 888,
+        "terminal_queries": 156,
+        "terminal_distance": 0.752157,
+        "index_rows": 39,
+        "online_rows": 23,
+        "estimated_proof_bytes": 3629890.705544496,
+        "estimated_live_bytes": 97290853456,
+        "consume_commitment": true,
+        "memory_phases_bytes": {
+          "commitment": 94667247024,
+          "starting_sumcheck": 91481111984,
+          "before_original_openings": 97290853456,
+          "after_original_openings": 88301337680
+        },
+        "block_length": 17791524,
+        "distance": 0.216292,
+        "numerical_distance": 0.21629284464993737,
+        "code_storage_bytes": 1424088496,
+        "distance_details": {
+          "inner_k": 2048,
+          "inner_n": 2109,
+          "inner_distance": 0.00478,
+          "tensor_feasibility_threshold": 2.068381132340431e-05,
+          "base_distance": 2.2848400000000003e-05,
+          "c": 1.1037789712700485,
+          "gamma": 1.4977931380044089e-05,
+          "delta": 0.21629284464993737,
+          "delta1": 0.25504071583630006,
+          "d1_at_delta1": 0.0036606242389613615,
+          "delta2": 0.21629284464993737,
+          "critical_point": [
+            0.052675036441323396,
+            0.12061367125410434,
+            0.21629284464993737
+          ],
+          "scope": "numerical CalcDist candidate; no certified all-roots isolation"
+        },
+        "base_parameters": {
+          "alpha": 0.017,
+          "inverse_rate": 1.03,
+          "cn": 9,
+          "dn": 20,
+          "base_case": "zero-pad"
+        },
+        "estimated_peak_with_margin_bytes": 111884481475
+      },
+      "basefold": {
+        "protocol": "basefold-local",
+        "message_log": 28,
+        "eta": 4,
+        "row_log": 24,
+        "terminal_log": 12,
+        "queries": 1290,
+        "estimated_proof_bytes": 5975705.002763543,
+        "estimated_live_bytes": 55834574848,
+        "block_length": 33554432,
+        "distance": 0.154398,
+        "numerical_distance": 0.15439850245678088,
+        "code_storage_bytes": 1073741760,
+        "distance_details": {},
+        "estimated_peak_with_margin_bytes": 64209761076
+      }
+    },
+    "search_mode": "full base-grid numerical search followed by joint wire-size search",
+    "base_grid_sha256": "f29195f56301c6fb8e02f1e8399ba1bc17a5be73461439b0242b76b169fa69e8",
+    "joint_candidates": 2640,
+    "base_groups": 68,
+    "scope": "Expected serialized-size optimization within the recorded finite grid and memory allowance; not a global optimum, measured proof, or full soundness certificate."
+  },
+  "checks": [
+    {
+      "check": "Table 1 db=0.001, r=4 (rounded down to 4 decimals)",
+      "expected": "0.2252",
+      "observed": "0.2252",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=5 (rounded down to 4 decimals)",
+      "expected": "0.3212",
+      "observed": "0.3212",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=6 (rounded down to 4 decimals)",
+      "expected": "0.3806",
+      "observed": "0.3806",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=8 (rounded down to 4 decimals)",
+      "expected": "0.4659",
+      "observed": "0.4659",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=10 (rounded down to 4 decimals)",
+      "expected": "0.5292",
+      "observed": "0.5292",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=16 (rounded down to 4 decimals)",
+      "expected": "0.6478",
+      "observed": "0.6478",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=25 (rounded down to 4 decimals)",
+      "expected": "0.7378",
+      "observed": "0.7378",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=50 (rounded down to 4 decimals)",
+      "expected": "0.8351",
+      "observed": "0.8351",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.001, r=100 (rounded down to 4 decimals)",
+      "expected": "0.8925",
+      "observed": "0.8925",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=4 (rounded down to 4 decimals)",
+      "expected": "0.2272",
+      "observed": "0.2272",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=5 (rounded down to 4 decimals)",
+      "expected": "0.3234",
+      "observed": "0.3234",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=6 (rounded down to 4 decimals)",
+      "expected": "0.3882",
+      "observed": "0.3882",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=8 (rounded down to 4 decimals)",
+      "expected": "0.4766",
+      "observed": "0.4766",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=10 (rounded down to 4 decimals)",
+      "expected": "0.5414",
+      "observed": "0.5414",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=16 (rounded down to 4 decimals)",
+      "expected": "0.6611",
+      "observed": "0.6611",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=25 (rounded down to 4 decimals)",
+      "expected": "0.7506",
+      "observed": "0.7506",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=50 (rounded down to 4 decimals)",
+      "expected": "0.8458",
+      "observed": "0.8458",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.003, r=100 (rounded down to 4 decimals)",
+      "expected": "0.9011",
+      "observed": "0.9011",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=4 (rounded down to 4 decimals)",
+      "expected": "0.2293",
+      "observed": "0.2293",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=5 (rounded down to 4 decimals)",
+      "expected": "0.3257",
+      "observed": "0.3257",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=6 (rounded down to 4 decimals)",
+      "expected": "0.3968",
+      "observed": "0.3968",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=8 (rounded down to 4 decimals)",
+      "expected": "0.4906",
+      "observed": "0.4906",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=10 (rounded down to 4 decimals)",
+      "expected": "0.5579",
+      "observed": "0.5579",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=16 (rounded down to 4 decimals)",
+      "expected": "0.6798",
+      "observed": "0.6798",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=25 (rounded down to 4 decimals)",
+      "expected": "0.7686",
+      "observed": "0.7686",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=50 (rounded down to 4 decimals)",
+      "expected": "0.8609",
+      "observed": "0.8609",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.01, r=100 (rounded down to 4 decimals)",
+      "expected": "0.9129",
+      "observed": "0.9129",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=4 (rounded down to 4 decimals)",
+      "expected": "0.2311",
+      "observed": "0.2311",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=5 (rounded down to 4 decimals)",
+      "expected": "0.3278",
+      "observed": "0.3278",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=6 (rounded down to 4 decimals)",
+      "expected": "0.4034",
+      "observed": "0.4034",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=8 (rounded down to 4 decimals)",
+      "expected": "0.5039",
+      "observed": "0.5039",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=10 (rounded down to 4 decimals)",
+      "expected": "0.5746",
+      "observed": "0.5746",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=16 (rounded down to 4 decimals)",
+      "expected": "0.6995",
+      "observed": "0.6995",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=25 (rounded down to 4 decimals)",
+      "expected": "0.7877",
+      "observed": "0.7877",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=50 (rounded down to 4 decimals)",
+      "expected": "0.8764",
+      "observed": "0.8764",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 1 db=0.03, r=100 (rounded down to 4 decimals)",
+      "expected": "0.9247",
+      "observed": "0.9247",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Analytical cache version",
+      "expected": "3",
+      "observed": "3",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 24: current strict ERA (decimal KB)",
+      "expected": 5362.784,
+      "observed": 5362.784,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 24: historical relaxed ERA (decimal KB)",
+      "expected": 2524.096,
+      "observed": 2524.096,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 24: BaseFold (decimal KB)",
+      "expected": 3376.288,
+      "observed": 3376.288,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 24: current chain strictly shrinks",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 26: current strict ERA (decimal KB)",
+      "expected": 2937.408,
+      "observed": 2937.408,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 26: historical relaxed ERA (decimal KB)",
+      "expected": 2879.008,
+      "observed": 2879.008,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 26: BaseFold (decimal KB)",
+      "expected": 4507.392,
+      "observed": 4507.392,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 26: current chain strictly shrinks",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 28: current strict ERA (decimal KB)",
+      "expected": 3341.504,
+      "observed": 3341.504,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 28: historical relaxed ERA (decimal KB)",
+      "expected": 3300.576,
+      "observed": 3300.576,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 28: BaseFold (decimal KB)",
+      "expected": 5917.856,
+      "observed": 5917.856,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 28: current chain strictly shrinks",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 30: current strict ERA (decimal KB)",
+      "expected": 3690.016,
+      "observed": 3690.016,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 30: historical relaxed ERA (decimal KB)",
+      "expected": 3673.856,
+      "observed": 3673.8559999999998,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 30: BaseFold (decimal KB)",
+      "expected": 7668.16,
+      "observed": 7668.16,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 30: current chain strictly shrinks",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 32: current strict ERA (decimal KB)",
+      "expected": 4013.728,
+      "observed": 4013.728,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 32: historical relaxed ERA (decimal KB)",
+      "expected": 4008.864,
+      "observed": 4008.864,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 32: BaseFold (decimal KB)",
+      "expected": 9846.56,
+      "observed": 9846.560000000001,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Figure 7 exponent 32: current chain strictly shrinks",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: proof_kb",
+      "expected": 4013.728,
+      "observed": 4013.728,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: field_elements",
+      "expected": 72418,
+      "observed": 72418.0,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: hashes",
+      "expected": 53011,
+      "observed": 53011,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: eta",
+      "expected": 64,
+      "observed": 64,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: k_exponents",
+      "expected": [
+        26,
+        25
+      ],
+      "observed": [
+        26,
+        25
+      ],
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: basefold_inverse_rate",
+      "expected": 8,
+      "observed": 8,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: era_inverse_rate",
+      "expected": 4.84,
+      "observed": 4.84,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: era_distance",
+      "expected": 0.221817,
+      "observed": 0.221817,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: basefold_distance",
+      "expected": 0.742531,
+      "observed": 0.742531,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 era: terminal_message_exp",
+      "expected": 12,
+      "observed": 12,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: proof_kb",
+      "expected": 9846.56,
+      "observed": 9846.560000000001,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: field_elements",
+      "expected": 82233,
+      "observed": 82233,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: hashes",
+      "expected": 225472,
+      "observed": 225472,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: eta",
+      "expected": 32,
+      "observed": 32,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: k0_exp",
+      "expected": 27,
+      "observed": 27,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: basefold_inverse_rate",
+      "expected": 2,
+      "observed": 2,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: basefold_distance",
+      "expected": 0.152454,
+      "observed": 0.152454,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 5 basefold: terminal_message_exp",
+      "expected": 12,
+      "observed": 12,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 era: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 era: eta",
+      "expected": 8,
+      "observed": 8,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 era: queries",
+      "expected": 816,
+      "observed": 816,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 era: block_length",
+      "expected": 4404016,
+      "observed": 4404016,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 era: distance",
+      "expected": 0.225055,
+      "observed": 0.225055,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 4 basefold: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 basefold: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 basefold: queries",
+      "expected": 1033,
+      "observed": 1033,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 basefold: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 basefold: distance",
+      "expected": 0.182429,
+      "observed": 0.182429,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 4 brakedown: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 brakedown: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 brakedown: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 brakedown: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 brakedown: distance",
+      "expected": 0.1,
+      "observed": 0.1,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 4 ea: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 ea: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 ea: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 ea: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 4 ea: distance",
+      "expected": 0.1,
+      "observed": 0.1,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: eta",
+      "expected": 4,
+      "observed": 4,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: queries",
+      "expected": 1290,
+      "observed": 1290,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: terminal_log",
+      "expected": 12,
+      "observed": 12,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: block_length",
+      "expected": 33554432,
+      "observed": 33554432,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 BaseFold selection: distance",
+      "expected": 0.154398,
+      "observed": 0.154398,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 6 passing base-grid candidates",
+      "expected": 4973,
+      "observed": 4973,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 joint candidates",
+      "expected": 2640,
+      "observed": 2640,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 base groups",
+      "expected": 68,
+      "observed": 68,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: eta",
+      "expected": 6,
+      "observed": 6,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: queries",
+      "expected": 888,
+      "observed": 888,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: terminal_queries",
+      "expected": 156,
+      "observed": 156,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: output_log",
+      "expected": 21,
+      "observed": 21,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: output_log_rate",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: terminal_log",
+      "expected": 11,
+      "observed": 11,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: index_rows",
+      "expected": 39,
+      "observed": 39,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: online_rows",
+      "expected": 23,
+      "observed": 23,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: block_length",
+      "expected": 17791524,
+      "observed": 17791524,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: distance",
+      "expected": 0.216292,
+      "observed": 0.216292,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA selection: base_parameters",
+      "expected": {
+        "alpha": 0.017,
+        "inverse_rate": 1.03,
+        "cn": 9,
+        "dn": 20,
+        "base_case": "zero-pad"
+      },
+      "observed": {
+        "alpha": 0.017,
+        "inverse_rate": 1.03,
+        "cn": 9,
+        "dn": 20,
+        "base_case": "zero-pad"
+      },
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: message_log",
+      "expected": 28,
+      "observed": 28,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: eta",
+      "expected": 6,
+      "observed": 6,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: queries",
+      "expected": 888,
+      "observed": 888,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: terminal_queries",
+      "expected": 156,
+      "observed": 156,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: output_log",
+      "expected": 21,
+      "observed": 21,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: output_log_rate",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: terminal_log",
+      "expected": 11,
+      "observed": 11,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: index_rows",
+      "expected": 39,
+      "observed": 39,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: online_rows",
+      "expected": 23,
+      "observed": 23,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: block_length",
+      "expected": 17791524,
+      "observed": 17791524,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: distance",
+      "expected": 0.216292,
+      "observed": 0.216292,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Table 6 ERA versus recovered joint grid: base_parameters",
+      "expected": {
+        "alpha": 0.017,
+        "inverse_rate": 1.03,
+        "cn": 9,
+        "dn": 20,
+        "base_case": "zero-pad"
+      },
+      "observed": {
+        "alpha": 0.017,
+        "inverse_rate": 1.03,
+        "cn": 9,
+        "dn": 20,
+        "base_case": "zero-pad"
+      },
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 era: eta",
+      "expected": 8,
+      "observed": 8,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 era: queries",
+      "expected": 816,
+      "observed": 816,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 era: block_length",
+      "expected": 4404016,
+      "observed": 4404016,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 basefold: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 basefold: queries",
+      "expected": 1033,
+      "observed": 1033,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 basefold: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 brakedown: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 brakedown: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 brakedown: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 ea: eta",
+      "expected": 9,
+      "observed": 9,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 ea: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 4 ea: block_length",
+      "expected": 1048576,
+      "observed": 1048576,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 era-codeswitch: eta",
+      "expected": 6,
+      "observed": 6,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 era-codeswitch: queries",
+      "expected": 888,
+      "observed": 888,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 era-codeswitch: terminal_log",
+      "expected": 11,
+      "observed": 11,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 basefold-local: eta",
+      "expected": 4,
+      "observed": 4,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 basefold-local: queries",
+      "expected": 1290,
+      "observed": 1290,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "Submitted plan Table 6 basefold-local: terminal_log",
+      "expected": 12,
+      "observed": 12,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: proof bytes",
+      "expected": 4010824,
+      "observed": 4010824,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: queries",
+      "expected": 836,
+      "observed": 836,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 era: proof SHA-256",
+      "expected": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+      "observed": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: proof bytes",
+      "expected": 4177416,
+      "observed": 4177416,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: queries",
+      "expected": 927,
+      "observed": 927,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 basefold: proof SHA-256",
+      "expected": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+      "observed": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: proof bytes",
+      "expected": 6438728,
+      "observed": 6438728,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 brakedown: proof SHA-256",
+      "expected": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+      "observed": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: proof bytes",
+      "expected": 6443944,
+      "observed": 6443944,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table3 ea: proof SHA-256",
+      "expected": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+      "observed": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: proof bytes",
+      "expected": 40541384,
+      "observed": 40541384,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: queries",
+      "expected": 816,
+      "observed": 816,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 era: proof SHA-256",
+      "expected": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+      "observed": "fba9ac68646d564c3eedfed5372a9d246ac08786dcb35a5c4ace792b049f6b91",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: proof bytes",
+      "expected": 33989320,
+      "observed": 33989320,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: queries",
+      "expected": 1033,
+      "observed": 1033,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 basefold: proof SHA-256",
+      "expected": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+      "observed": "28e967cef8417336534e926ab7d5a215853178c3576b00bcf1358b17f07a9d15",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: proof bytes",
+      "expected": 49624040,
+      "observed": 49624040,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 brakedown: proof SHA-256",
+      "expected": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+      "observed": "2e06d66093f9c8354f2ce6c7ec4e95649c54564cfa7ea17ea756788aecc2af24",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: proof bytes",
+      "expected": 49622792,
+      "observed": 49622792,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: queries",
+      "expected": 1974,
+      "observed": 1974,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table4 ea: proof SHA-256",
+      "expected": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+      "observed": "ea4ace27eb4670f80f66ee8298a1e2e610b8e317180d2aaf97108f42855a530c",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: proof bytes",
+      "expected": 3622568,
+      "observed": 3622568,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: output_log",
+      "expected": 21,
+      "observed": 21,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: output_log_rate",
+      "expected": 3,
+      "observed": 3,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: terminal_log",
+      "expected": 11,
+      "observed": 11,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: index_rows",
+      "expected": 39,
+      "observed": 39,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: online_rows",
+      "expected": 23,
+      "observed": 23,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: recorded queries",
+      "expected": 888,
+      "observed": 888,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: recorded terminal_queries",
+      "expected": 156,
+      "observed": 156,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 era-corrected: proof SHA-256",
+      "expected": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+      "observed": "463d4d7dcbe0c5ec5a81335bc9937f26979ec16e0b68c626d043836444f10e36",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: accepted samples present",
+      "expected": true,
+      "observed": true,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: accepted",
+      "expected": "true",
+      "observed": "true",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: proof bytes",
+      "expected": 6004040,
+      "observed": 6004040,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: terminal_log",
+      "expected": 12,
+      "observed": 12,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: recorded queries",
+      "expected": 1290,
+      "observed": 1290,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: unambiguous recorded SHA-256",
+      "expected": 1,
+      "observed": 1,
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "check": "table6 basefold-local: proof SHA-256",
+      "expected": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+      "observed": "41c038c00d566fd26537a013bb8864ef5d1e2c0a58616d21ff6ee26794d0759e",
+      "tolerance": null,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "search_mode": "full numerical base search"
+}

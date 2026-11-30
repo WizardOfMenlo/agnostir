@@ -1,0 +1,9 @@
+# Preserve upstream license text, historical source/patches, and raw validation
+# logs byte-for-byte. Unified-diff context lines deliberately contain spaces.
+LICENSES/** -whitespace
+artifact/dependency-licenses/** -whitespace
+artifact/provenance/*.patch -whitespace
+artifact/paper-corrections.patch -whitespace
+artifact/paper-results/legacy-estimator-e508d24.py -whitespace
+artifact/paper-results/*.csv whitespace=cr-at-eol
+artifact/review-validation/*.log -whitespace

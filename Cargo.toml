@@ -72,8 +72,6 @@ tracing = { version = "0.1.37", default-features = false, features = [
     "attributes",
 ] }
 rand = { version = "0.9", default-features = false, features = ["small_rng", "alloc"] }
-rand_08 = { package = "rand", version = "0.8", default-features = false, features = ["small_rng", "alloc"] }
-rip_shuffle = "0.2"
 voracious_radix_sort = { version = "1.2.0", features = ["voracious_multithread"] }
 
 # Bin-only deps pulling std

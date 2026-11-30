@@ -23,28 +23,27 @@
     }
   ],
   "artifact_contact": "abaweja@upenn.edu",
-  "version": "era-codes-artifact-2026-10-16-submission-llncs",
-  "paper_file": "paper/paper.pdf",
-  "metadata_source": "Authors/affiliations/emails from the current paper; the included 84-page LLNCS PDF has the main text through page 30, bibliography, appendices, and AWS measurements.",
+  "version": "era-codes-artifact-20261130-review",
+  "metadata_source": "Author metadata retained from the submitted artifact; paper is linked separately, not redistributed.",
   "license": "MIT",
-  "submission_status": "prepared locally, not uploaded",
+  "submission_status": "reviewer revision; archive and Git release identities are recorded in SOURCE_VERSION.json",
   "paper_abstract_file": "artifact/paper-abstract.txt",
   "submission_form_text": "artifact/submission-form.txt",
   "requirements_url": "https://asiacrypt.iacr.org/2026/artifacts.php",
-  "submission_url": "https://submit.iacr.org/ac2026artifact/",
-  "published_deadline": "2026-10-15 (timezone not stated on requirements page; portal availability not verified)",
-  "acquisition": "Attached era-codes-artifact-20261016-submission-llncs.tar.gz source archive; see README.md for reproduction.",
+  "acquisition": "Complete revised source archive includes Cargo vendor sources, CPython3.11 Linux x86-64/arm64 wheels, original measured source snapshots, and explicit historical diffs.",
   "ai_disclosure": {
     "model": "GPT-6 Astra",
     "interface": "OpenAI Codex",
     "dated_model_snapshot": null,
     "scope": "Generated or substantially revised nearly all final project-specific code and original repository content, including implementation, auditing and proposed corrections, optimization, parameter searches, tests, experiment execution and analysis, documentation, and submission packaging.",
     "human_source": "Human-written algorithm descriptions and details in the paper, supplemented by human instructions, parameter choices, corrections, and experimental goals.",
-    "exclusions": "Third-party dependencies and the paper's human-written algorithm descriptions are not attributed to the AI. Benchmark measurements are program-execution outputs.",
+    "exclusions": "Inherited WHIR source in src/poly_utils, third-party dependencies, and human-written paper algorithms are not original AI-authored code. WHIR copyright and MIT/Apache-2.0 notices are retained in LICENSES/WHIR. Benchmark values are program-execution outputs.",
     "responsibility": "The human authors retain responsibility for the scientific claims, implementation, content, and final submission.",
     "supplement": "AI_DISCLOSURE.md",
     "policy_url": "https://asiacrypt.iacr.org/2026/aipolicy.php"
   },
   "repository_url": "https://github.com/WizardOfMenlo/agnostir/",
-  "notebook": "distance-analysis/exponent-behavior.ipynb"
+  "notebook": "distance-analysis/exponent-behavior.ipynb",
+  "release_tag": "artifact-2026-11-30-review",
+  "paper_url": "https://eprint.iacr.org/2026/864"
 }

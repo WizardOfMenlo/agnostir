@@ -16,6 +16,9 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from artifact.resources import require_memory
+
 GIB = 1 << 30
 PROTOCOLS = ['interleaved-era', 'interleaved-basefold', 'interleaved-brakedown',
              'interleaved-ea', 'era-codeswitch', 'basefold-local']
@@ -98,13 +101,11 @@ def main():
                                command=command(c, args.output.resolve()/f"{c['protocol']}-n{c['message_log']}-eta{c['eta']}", args, args.profile))
                           for c in selected], indent=2))
         return
-    if sys.platform == 'linux':
-        mem = {line.split(':')[0]: int(line.split()[1])*1024
-               for line in Path('/proc/meminfo').read_text().splitlines()}
-        needed = max(c['estimated_peak_with_margin_bytes'] for c in selected)
-        assert needed < mem['MemAvailable'], 'insufficient available RAM for the selected cases'
-    elif args.memory_budget_gib > 8:
-        raise SystemExit('On this local host pass --memory-budget-gib 8; large runs require the Linux target.')
+    needed = max(c['estimated_peak_with_margin_bytes'] for c in selected)
+    try:
+        memory_preflight = require_memory(needed)
+    except (RuntimeError, OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
     args.output.mkdir(parents=True, exist_ok=False)
     out = args.output.resolve()
     (out/'plan.json').write_text(json.dumps(plan, indent=2)+'\n')
@@ -112,6 +113,7 @@ def main():
                        instance_type=args.instance_type,
                        threads=args.threads, samples=args.samples, warmups=args.warmups,
                        memory_budget_gib=args.memory_budget_gib,
+                       memory_preflight=memory_preflight,
                        rustflags=os.environ.get('RUSTFLAGS',''), profile=args.profile)
     for label, cmd in [('rustc', ['rustc','-Vv']), ('git_head',['git','rev-parse','HEAD']),
                        ('git_status',['git','status','--short'])]:

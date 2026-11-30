@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/coeffs.rs.
+// Local changes: Adapted field/embedding traits, module paths, and scalar arithmetic.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 use ark_ff::{Field as ArkField, PrimeField};
 #[cfg(feature = "tracing")]
 use tracing::instrument;

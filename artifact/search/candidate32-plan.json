@@ -1,0 +1,98 @@
+{
+  "status": "modeled_only_requires_fresh_own_hardware_proof_and_memory_validation",
+  "expected_proof_hashes": null,
+  "no_benchmark_run": true,
+  "threads": 8,
+  "memory_budget_gib": 24,
+  "maximum_fitting_log": {
+    "codeswitching": 22
+  },
+  "scope": "Reuse a frozen calibrated row-20 sparse ERA base, fixed output exponent19/rate1/8/termination11; choose local BaseFold eta with its fixed rate1/2/termination12. Conditional numerical distances and allocation model, not a new soundness certificate. No expected proof hashes until a fresh verified run.",
+  "source_files_sha256": {
+    "scripts/plan_large_iopp.py": "56cdb97907e51bab1209051af33a230f10248eecc59b1c94f14db8e7001fbebc",
+    "artifact/search/joint-grid.json.gz": "a061764d7c7be683be2b1e685dd8d308847cb7220388e19d704e2c766b8464d0"
+  },
+  "results": {
+    "22": {
+      "codeswitching": {
+        "fits": true,
+        "protocols": {
+          "era-codeswitch": {
+            "best": {
+              "protocol": "era-codeswitch",
+              "message_log": 22,
+              "eta": 2,
+              "row_log": 20,
+              "output_log": 19,
+              "output_log_rate": 3,
+              "terminal_log": 11,
+              "queries": 887,
+              "terminal_queries": 153,
+              "terminal_distance": 0.75877,
+              "index_rows": 39,
+              "online_rows": 23,
+              "estimated_proof_bytes": 1667063.5874245493,
+              "estimated_live_bytes": 20086498488,
+              "consume_commitment": true,
+              "memory_phases_bytes": {
+                "commitment": 9356299832,
+                "starting_sumcheck": 8318139960,
+                "before_original_openings": 13810805944,
+                "after_original_openings": 20086498488
+              },
+              "block_length": 4579600,
+              "distance": 0.216469,
+              "numerical_distance": 0.21646988625888522,
+              "code_storage_bytes": 366753336,
+              "distance_details": {
+                "inner_k": 1024,
+                "inner_n": 1070,
+                "inner_distance": 0.00781,
+                "tensor_feasibility_threshold": 5.519788019031287e-05,
+                "base_distance": 6.0996100000000004e-05,
+                "c": 1.1031305543776837,
+                "gamma": 5.5195699281801886e-05,
+                "delta": 0.21646988625888522,
+                "delta1": 0.25383908047980475,
+                "d1_at_delta1": 0.004801636691542154,
+                "delta2": 0.21646988625888522,
+                "critical_point": [
+                  0.05267394090492984,
+                  0.12068450719134982,
+                  0.21646988625888522
+                ],
+                "scope": "numerical CalcDist candidate; no certified all-roots isolation"
+              },
+              "base_parameters": {
+                "alpha": 0.022,
+                "inverse_rate": 1.045,
+                "cn": 9,
+                "dn": 17,
+                "base_case": "zero-pad"
+              },
+              "estimated_peak_with_margin_bytes": 23099473262
+            }
+          },
+          "basefold-local": {
+            "best": {
+              "protocol": "basefold-local",
+              "message_log": 22,
+              "eta": 3,
+              "row_log": 19,
+              "terminal_log": 12,
+              "queries": 1074,
+              "estimated_proof_bytes": 2313269.532198686,
+              "estimated_live_bytes": 1073741824,
+              "block_length": 1048576,
+              "distance": 0.182429,
+              "numerical_distance": 0.1824299969367832,
+              "code_storage_bytes": 33554368,
+              "distance_details": {},
+              "estimated_peak_with_margin_bytes": 1234803098
+            }
+          }
+        }
+      }
+    }
+  }
+}

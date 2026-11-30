@@ -1,0 +1,2 @@
+protocol,field,code,message_log,eta,seed,threads,sample,queries,block_length,setup_ms,commit_ms,prove_ms,verify_ms,proof_bytes,commitment_bytes,accepted
+interleaved-fs-v1,secp256k1-scalar,brakedown,18,2,2025,8,0,32,131072,382.756083,104.450458,22.752958,86.552375,2114088,32,true

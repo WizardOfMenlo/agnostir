@@ -1,0 +1,41 @@
+WHIR polynomial utilities
+
+Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+
+The following repository files are derived from the corresponding WHIR files:
+
+  src/poly_utils/mod.rs
+  src/poly_utils/coeffs.rs
+  src/poly_utils/dense.rs
+  src/poly_utils/evals.rs
+  src/poly_utils/fold.rs
+  src/poly_utils/hypercube.rs
+  src/poly_utils/lagrange_iterator.rs
+  src/poly_utils/multilinear.rs
+
+Upstream project: https://github.com/WizardOfMenlo/whir
+Current upstream location: https://github.com/worldfnd/whir
+
+The exact original import revision was not recorded. A provenance comparison
+on 2026-11-30 used this immutable upstream revision:
+
+  671c8f5c75618dff15f375eb7ded01d334951358
+  https://github.com/worldfnd/whir/tree/671c8f5c75618dff15f375eb7ded01d334951358/src/poly_utils
+
+Before the local attribution headers were added, mod.rs and hypercube.rs were
+byte-identical to that reference; the remaining files retain substantial
+upstream implementations. The comparison does not identify the original
+import revision. Local source headers describe adaptations, including the
+project's field and embedding interfaces, module integration, and additional
+multilinear weight routines and tests. These files are inherited code with
+local modifications, not original AI-generated implementations.
+
+The upstream software is available under either the MIT license or the
+Apache License, Version 2.0. Exact upstream license copies are retained here as
+LICENSE-MIT and LICENSE-APACHE, fetched from the same immutable revision:
+
+  https://github.com/worldfnd/whir/blob/671c8f5c75618dff15f375eb7ded01d334951358/LICENSE-MIT
+  https://github.com/worldfnd/whir/blob/671c8f5c75618dff15f375eb7ded01d334951358/LICENSE-APACHE
+
+The root MIT license covers the authors' original project code and does not
+replace the upstream notices or the license choices for this inherited code.

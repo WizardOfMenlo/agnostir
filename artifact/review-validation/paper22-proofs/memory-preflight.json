@@ -1,0 +1,10 @@
+{
+  "platform": "darwin",
+  "total_bytes": 17179869184,
+  "available_bytes": 3369435136,
+  "source": "vm_stat free + inactive + speculative pages; reclaimability estimate",
+  "total_gib": 16.0,
+  "available_gib": 3.138031005859375,
+  "required_bytes": 2684354560,
+  "required_gib": 2.5
+}

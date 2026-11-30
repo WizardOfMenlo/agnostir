@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/multilinear.rs.
+// Local changes: Adapted field bounds/imports; added equality/coefficient weights and tests.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 use ark_std::rand::{Rng, RngCore, distributions::Standard, prelude::Distribution};
 use serde::{Deserialize, Serialize};
 
@@ -238,7 +245,7 @@ impl<F> From<F> for MultilinearPoint<F> {
 )]
 mod tests {
     use ark_ff::{AdditiveGroup, Field};
-    use ark_std::rand::thread_rng;
+    use ark_std::test_rng;
 
     use super::*;
     use crate::algebra::fields::Field64;
@@ -978,7 +985,7 @@ mod tests {
         const K: usize = 20; // Number of trials
         const N: usize = 10; // Number of variables
 
-        let mut rng = thread_rng();
+        let mut rng = test_rng();
 
         let mut all_same_count = 0;
 

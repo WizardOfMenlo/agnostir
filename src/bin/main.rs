@@ -95,17 +95,6 @@ fn main() {
     eprintln!("Profiling...");
     black_box(era_code.encode_profiled(&msg[..segment_msg_size]));
 
-    // ── RipShuffle profiling ──
-    eprintln!();
-    eprintln!("=== Single-message ERA profile (rip_shuffle permutation) ===");
-    eprintln!(
-        "msg_size={segment_msg_size}, block_length={block_length_segment}, repetition={repetition}"
-    );
-    eprintln!("Warm-up...");
-    black_box(era_code.encode_rip(&msg[..segment_msg_size], 42));
-    eprintln!("Profiling...");
-    black_box(era_code.encode_rip_profiled(&msg[..segment_msg_size], 42));
-
     // ── Interleaved profiling ──
     eprintln!();
     eprintln!("=== Interleaved ERA profile (eta={eta}, rows={rows}) ===");

@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/evals.rs.
+// Local changes: Adapted field bounds, module paths, scalar arithmetic, and tests.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 use std::ops::Index;
 
 use serde::{Deserialize, Serialize};

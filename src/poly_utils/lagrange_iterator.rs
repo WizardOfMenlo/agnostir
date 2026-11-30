@@ -1,3 +1,10 @@
+// Copyright (c) 2024 Gal Arnon, Alessandro Chiesa, Giacomo Fenzi, Eylon Yogev
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Derived from WHIR's src/poly_utils/lagrange_iterator.rs.
+// Local changes: Adapted field bounds and test imports.
+// See LICENSES/WHIR/NOTICE for provenance and the upstream license copies.
+
 // NOTE: This is the one from Blendy
 
 use super::{hypercube::BinaryHypercubePoint, multilinear::MultilinearPoint};

@@ -1,0 +1,13 @@
+{
+  "scope": "Fixed-seed2025 artifact modes only; historical expected digests are not new benchmark observations.",
+  "smoke_source": "evidence/container-validation/validation/smoke/proof-validation.json",
+  "paper_and_large_source": "Original submitted artifact/expected-proofs.json at711dd8c",
+  "smoke_cases": [
+    "basefold:n18:eta2",
+    "brakedown:n18:eta2",
+    "ea:n18:eta2",
+    "era:n18:eta2",
+    "era-corrected:n10:eta2",
+    "basefold-local:n10:eta2"
+  ]
+}

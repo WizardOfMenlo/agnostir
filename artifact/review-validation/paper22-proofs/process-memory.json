@@ -1,0 +1,98 @@
+[
+  {
+    "label": "interleaved-era",
+    "command": [
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/target/release/interleaved_iopp",
+      "--code",
+      "era",
+      "--message-log",
+      "22",
+      "--eta",
+      "6",
+      "--threads",
+      "8",
+      "--samples",
+      "1",
+      "--warmups",
+      "1",
+      "--proof-out",
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/paper22-proofs/era.proof",
+      "--csv"
+    ],
+    "peak_rss_bytes": 1145716736,
+    "user_seconds": 13.694271,
+    "system_seconds": 0.33524899999999996
+  },
+  {
+    "label": "interleaved-basefold",
+    "command": [
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/target/release/interleaved_iopp",
+      "--code",
+      "basefold",
+      "--message-log",
+      "22",
+      "--eta",
+      "6",
+      "--threads",
+      "8",
+      "--samples",
+      "1",
+      "--warmups",
+      "1",
+      "--proof-out",
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/paper22-proofs/basefold.proof",
+      "--csv"
+    ],
+    "peak_rss_bytes": 706527232,
+    "user_seconds": 11.03454,
+    "system_seconds": 0.151007
+  },
+  {
+    "label": "interleaved-brakedown",
+    "command": [
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/target/release/interleaved_iopp",
+      "--code",
+      "brakedown",
+      "--message-log",
+      "22",
+      "--eta",
+      "6",
+      "--threads",
+      "8",
+      "--samples",
+      "1",
+      "--warmups",
+      "1",
+      "--proof-out",
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/paper22-proofs/brakedown.proof",
+      "--csv"
+    ],
+    "peak_rss_bytes": 966950912,
+    "user_seconds": 20.265599,
+    "system_seconds": 0.237007
+  },
+  {
+    "label": "interleaved-ea",
+    "command": [
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/target/release/interleaved_iopp",
+      "--code",
+      "ea",
+      "--message-log",
+      "22",
+      "--eta",
+      "6",
+      "--threads",
+      "8",
+      "--samples",
+      "1",
+      "--warmups",
+      "1",
+      "--proof-out",
+      "/Users/anubhavbaweja/Desktop/Research/research-git/agnostir/results/reviewer-fixes-20261130/paper22-proofs/ea.proof",
+      "--csv"
+    ],
+    "peak_rss_bytes": 1668792320,
+    "user_seconds": 118.544504,
+    "system_seconds": 1.073389
+  }
+]

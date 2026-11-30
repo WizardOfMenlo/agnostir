@@ -1,0 +1,8 @@
+Historical dependency notice only
+
+The original artifact manifest depended on rip_shuffle 0.2.0, whose package
+metadata declares GPL-3.0-or-later. The original license text is preserved here
+for historical source and dependency records. Current source builds do not
+depend on rip_shuffle; the profiling variants that used it were removed.
+Historical archives retain their original contents and license terms. This
+notice does not add rip_shuffle back to the current dependency inventory.
