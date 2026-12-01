@@ -22,6 +22,17 @@ Linux, macOS and WSL Bash are also supported. Python **3.11+** is required even
 for checksum verification; numerical modes use NumPy **2.4.1** and SciPy **1.17.0**.
 Rust **1.92.0** is pinned by `rust-toolchain.toml`.
 
+The revised Docker recipe passed validation on **December 1, 2026**, on the
+author's Windows desktop through Ubuntu WSL2, `linux/amd64`, Docker **29.10.1**.
+The [Docker record](artifact/docker-validation/README.md) identifies the frozen
+`23bde19` source archive, SHA-256
+`1de7f113283acac7d82d8201a6098fc880047e7a6a50dbe534ec6df28a45f988`.
+It passed 218 `paper` and 226 `paper22` checks, with all ten fresh proof hashes
+matching their references, plus 204/203 Rust tests and 25 distance + 2 model +
+12 artifact Python tests.
+Runtime containers used `--network none`; build-time image/toolchain and apt
+acquisition used networking. Revised arm64 validation was not rerun.
+
 From a **Linux/macOS terminal or WSL Bash**, at the artifact root:
 
 ```sh
@@ -72,9 +83,11 @@ and [parameter-search inputs and instructions](artifact/parameter-search.md).
 Distances remain conditional numerical candidates; EA's distance is conjectural.
 The baseline is a local recursive BaseFold implementation. See [scientific
 qualifications](artifact/changes.md), [reference results](artifact/results.md),
-and the [reviewer response](artifact/REVIEWER_RESPONSE.md).
+and the [historical November 30 response](artifact/REVIEWER_RESPONSE.md).
 
-Release identifier: `era-codes-artifact-20261201-figure7`; intended repository tag:
-`artifact-2026-12-01-figure7`. The finalized distribution's `SOURCE_VERSION.json`
-and `SHA256SUMS` identify its exact contents. This README makes no tag-push or
-public-upload claim. The distribution links to the paper and contains no paper PDF.
+Frozen tested release: `era-codes-artifact-20261201-figure7`, tag
+[`artifact-2026-12-01-figure7`](https://github.com/WizardOfMenlo/agnostir/tree/artifact-2026-12-01-figure7),
+commit `23bde19`. This documentation follow-up does
+not rebuild or retag that archive; its `SOURCE_VERSION.json` and `SHA256SUMS`
+identify the tested contents. GitHub's automatic source ZIP does not contain the
+bundled dependencies. The complete distribution links to the paper and contains no paper PDF.

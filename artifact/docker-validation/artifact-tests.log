@@ -1,0 +1,17 @@
+test_recovered_model_explains_all_five_points_but_violates_strict_shrink (test_reproduce_paper.FigureCorrectionTests.test_recovered_model_explains_all_five_points_but_violates_strict_shrink) ... ok
+test_compact_evidence_is_labelled_as_recorded_not_rehashed (test_reproduce_paper.MeasurementComparisonTests.test_compact_evidence_is_labelled_as_recorded_not_rehashed) ... ok
+test_fresh_timings_may_differ_while_exact_proof_and_counts_match (test_reproduce_paper.MeasurementComparisonTests.test_fresh_timings_may_differ_while_exact_proof_and_counts_match) ... ok
+test_missing_case_cannot_be_reported_as_success (test_reproduce_paper.MeasurementComparisonTests.test_missing_case_cannot_be_reported_as_success) ... ok
+test_same_length_corrupted_proof_fails_sha256 (test_reproduce_paper.MeasurementComparisonTests.test_same_length_corrupted_proof_fails_sha256) ... ok
+test_wrong_query_count_and_rejected_proof_fail (test_reproduce_paper.MeasurementComparisonTests.test_wrong_query_count_and_rejected_proof_fail) ... ok
+test_linux_container_remaining_memory_caps_host_available_memory (test_resources.MemoryPreflightTests.test_linux_container_remaining_memory_caps_host_available_memory) ... ok
+test_macos_does_not_add_overlapping_purgeable_pages_or_swap (test_resources.MemoryPreflightTests.test_macos_does_not_add_overlapping_purgeable_pages_or_swap) ... ok
+test_selected_peak_is_checked_against_available_memory (test_resources.MemoryPreflightTests.test_selected_peak_is_checked_against_available_memory) ... ok
+test_unavailable_detection_returns_none (test_resources.MemoryPreflightTests.test_unavailable_detection_returns_none) ... ok
+test_changing_only_nested_manifest_is_detected (test_validate_manifest.CompleteManifestTests.test_changing_only_nested_manifest_is_detected) ... ok
+test_nested_manifest_is_covered_and_unchanged_archive_verifies (test_validate_manifest.CompleteManifestTests.test_nested_manifest_is_covered_and_unchanged_archive_verifies) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.128s
+
+OK

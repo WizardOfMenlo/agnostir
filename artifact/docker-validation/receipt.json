@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-12-01T07:17:24.412537+00:00",
+  "machine": "author Windows desktop through Ubuntu WSL2, x86-64",
+  "input_archive_sha256": "1de7f113283acac7d82d8201a6098fc880047e7a6a50dbe534ec6df28a45f988",
+  "input_commit": "23bde1997d81901803eea78c2f5e7029ca900154",
+  "image_id": "sha256:8a3b9faef126915ca70f4f88bf170fa00b0280773a7a91ada310cadb0f278361",
+  "runtime_network": "none for paper, paper22, smoke and inventory",
+  "comparisons": {
+    "paper": 218,
+    "paper22": 226
+  },
+  "test_counts": {
+    "tests.log": 204,
+    "tests-serial.log": 203,
+    "distance-tests.log": 25,
+    "model-tests.log": 2,
+    "artifact-tests.log": 12
+  },
+  "proofs": {
+    "paper22": [
+      {
+        "case": "basefold:n22:eta6",
+        "proof": "basefold.proof",
+        "bytes": 4177416,
+        "sha256": "4f4bd94b2a14e3bd20017b9c191b36ac8e18475fb22f3f27578b7bb09e76fe3c",
+        "matched_reference": true
+      },
+      {
+        "case": "brakedown:n22:eta6",
+        "proof": "brakedown.proof",
+        "bytes": 6438728,
+        "sha256": "b7bbdfc1996c45dba625783daecb3aa7b382e2b90724401e097a825839676555",
+        "matched_reference": true
+      },
+      {
+        "case": "ea:n22:eta6",
+        "proof": "ea.proof",
+        "bytes": 6443944,
+        "sha256": "a6834c2048f2afdb201f9d7177f08ea3341447e2768ed9a177bfee77038c4940",
+        "matched_reference": true
+      },
+      {
+        "case": "era:n22:eta6",
+        "proof": "era.proof",
+        "bytes": 4010824,
+        "sha256": "d5b48aadf7be84fab2b9dcb4db8948f3cd02576fe048e57b9c9b44945847141d",
+        "matched_reference": true
+      }
+    ],
+    "smoke": [
+      {
+        "case": "basefold:n18:eta2",
+        "proof": "basefold.proof",
+        "bytes": 2114376,
+        "sha256": "bb2255fec8062ce497b8984c16762067487aa22ad35a12f9fbdb75c0d9539347",
+        "matched_reference": true
+      },
+      {
+        "case": "brakedown:n18:eta2",
+        "proof": "brakedown.proof",
+        "bytes": 2114088,
+        "sha256": "eb361714a8ad082f96e1398a8b94f20a4ed37f55d43aab363a659c0fb1041232",
+        "matched_reference": true
+      },
+      {
+        "case": "ea:n18:eta2",
+        "proof": "ea.proof",
+        "bytes": 2114920,
+        "sha256": "5356f700c60812fa412670eadebe5e875f4d63a9552423a3d916b2893201c081",
+        "matched_reference": true
+      },
+      {
+        "case": "era:n18:eta2",
+        "proof": "era.proof",
+        "bytes": 2115976,
+        "sha256": "b58b4e3ba5dfffa1a0db1afb5ac51be7f97c2bad7b0bff3badfa67b5be986f02",
+        "matched_reference": true
+      },
+      {
+        "case": "era-corrected:n10:eta2",
+        "proof": "proofs/era-corrected.proof",
+        "bytes": 232712,
+        "sha256": "af422bdb2170e6ad0b2be38dcf05ca061e57910dcf5aeead78c49f0cfd9e37ef",
+        "matched_reference": true
+      },
+      {
+        "case": "basefold-local:n10:eta2",
+        "proof": "proofs/basefold-local.proof",
+        "bytes": 17192,
+        "sha256": "05a7d0143533be04d26e51f2243759e2887c3729539a02ef125e281e32455e27",
+        "matched_reference": true
+      }
+    ]
+  },
+  "scope": "Revised Docker build, analytical reproduction, four Table 3 proofs and six smoke proofs; no new2^28run or optional32GiBcandidate."
+}

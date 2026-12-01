@@ -7,3 +7,4 @@ artifact/paper-corrections.patch -whitespace
 artifact/paper-results/legacy-estimator-e508d24.py -whitespace
 artifact/paper-results/*.csv whitespace=cr-at-eol
 artifact/review-validation/*.log -whitespace
+artifact/docker-validation/*.log -whitespace

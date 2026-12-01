@@ -1,12 +1,13 @@
 # Evaluator guide: ERA codes artifact
 
-Review release: `era-codes-artifact-20261201-figure7`; intended repository tag:
-`artifact-2026-12-01-figure7`. Use the finalized distribution's `SOURCE_VERSION.json`
-and `SHA256SUMS` for exact identity; tag publication is not asserted here.
+Frozen tested release: `era-codes-artifact-20261201-figure7`, tag
+`artifact-2026-12-01-figure7`, commit `23bde19`. This documentation follow-up does
+not rebuild or retag it; its `SOURCE_VERSION.json` and `SHA256SUMS` identify the tested contents.
 
 The [paper](https://eprint.iacr.org/2026/864) compares common-interleaved encoders
 and ERA codeswitching versus local recursive BaseFold. No paper PDF is bundled.
-See [corrections](paper-corrections.md) and the [reviewer response](REVIEWER_RESPONSE.md).
+See the [current corrections](paper-corrections.md). The
+[November 30 response](REVIEWER_RESPONSE.md) is a historical record.
 
 **AI disclosure:** GPT-6 Astra through OpenAI Codex generated or substantially
 revised nearly all original project material. Inherited WHIR code is excluded;
@@ -14,11 +15,15 @@ see [the disclosure](../AI_DISCLOSURE.md) and the source-reuse section below.
 
 ## Requirements and installation
 
-Docker is the reference installation route: the Dockerfile builds the two
-experiment binaries and test executables. The historical recipe worked for
-reviewers on Linux x86-64 and arm64. The revised pinned recipe has **not yet been
-Docker-build validated**; local native checks do not establish that validation.
-The recipe pins the Rust image digest, Debian snapshot and Python package versions.
+Docker builds the two experiment binaries and test executables. The revised
+pinned recipe passed validation on **2026-12-01**, on the author's Windows
+desktop through Ubuntu WSL2, `linux/amd64`, Docker **29.10.1**, from frozen `23bde19`.
+Tested archive SHA-256: `1de7f113283acac7d82d8201a6098fc880047e7a6a50dbe534ec6df28a45f988`.
+The [record](docker-validation/README.md) reports 218 `paper` / 226 `paper22`
+checks, four Table 3 + six smoke proof hashes, 204/203 Rust tests, and Python
+25 distance + 2 model + 12 artifact tests. Runtime used `--network none`;
+build-time image/toolchain and apt acquisition used networking. Previous arm64
+success remains historical: the revised recipe was not rerun on arm64.
 
 | Requirement | Details |
 | --- | --- |
@@ -52,7 +57,6 @@ docker run --rm --network none --cpus 8 --memory 10g \
 # Select an installed Python >=3.11; setup creates/reuses .venv as needed.
 PYTHON=python3.11 bash artifact/setup.sh smoke
 bash artifact/run.sh smoke results/native-smoke
-
 # Linux x86-64/arm64 + CPython 3.11, with the bundled dependencies:
 PYTHON=python3.11 bash artifact/setup.sh smoke --offline
 # Inspect requirements only; no installation or compilation:

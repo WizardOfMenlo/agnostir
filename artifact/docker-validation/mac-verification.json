@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-12-01T07:25:29.465037+00:00",
+  "archive_sha256": "7d284086993a7570164ea977a60a25843f0c6771bf4208b3812bfdda110257da",
+  "archive_bytes": 34263831,
+  "verified_files": 76,
+  "verified_manifest_entries": 119,
+  "verified_proof_hashes": 10,
+  "input_commit": "23bde1997d81901803eea78c2f5e7029ca900154",
+  "comparisons": {
+    "paper": 218,
+    "paper22": 226
+  },
+  "test_counts": {
+    "tests.log": 204,
+    "tests-serial.log": 203,
+    "distance-tests.log": 25,
+    "model-tests.log": 2,
+    "artifact-tests.log": 12
+  },
+  "raw_results_archive": "docker-validation-results.tar.gz",
+  "scope": "Original full results archive was downloaded to the author MacBook; every archive file and every proof payload hash was verified. This directory retains compact logs/receipts; full proof payloads remain in the separately checksummed raw results bundle."
+}

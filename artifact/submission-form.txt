@@ -16,6 +16,12 @@ and verify exact serialized proofs. Figure 7 uses strict shrinking with separate
 minimum exponents for ERA input/intermediate messages (19) and terminal BaseFold
 messages (18). At 2^24, ERA is estimated at 2599.616 KB versus BaseFold's
 3376.288 KB; the earlier 5362.784 KB result restricted both minima to 19.
+The revised Docker recipe was subsequently built and validated on the authors'
+Windows desktop through Ubuntu WSL2 (linux/amd64): paper passed 218 comparisons,
+paper22 passed 226 comparisons with four matching proof hashes, and smoke
+passed its Rust/Python tests with six matching proof hashes. All three modes
+ran with container networking disabled. artifact/docker-validation/README.md
+records this later validation of the frozen 23bde19 artifact; arm64 was not rerun.
 
 Licenses and disclosure
 Original project code is MIT. Inherited src/poly_utils implementations retain

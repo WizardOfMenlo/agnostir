@@ -1,0 +1,70 @@
+[
+    {
+        "Id": "sha256:8a3b9faef126915ca70f4f88bf170fa00b0280773a7a91ada310cadb0f278361",
+        "RepoTags": [
+            "era-codes-artifact:figure7-validation-20261201"
+        ],
+        "RepoDigests": [
+            "era-codes-artifact@sha256:8a3b9faef126915ca70f4f88bf170fa00b0280773a7a91ada310cadb0f278361"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-01T02:15:43.710221732-05:00",
+        "Config": {
+            "Env": [
+                "PATH=/opt/analysis/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "RUSTUP_HOME=/usr/local/rustup",
+                "CARGO_HOME=/usr/local/cargo",
+                "RUST_VERSION=1.92.0",
+                "RUSTFLAGS=",
+                "PYTHONDONTWRITEBYTECODE=1"
+            ],
+            "Entrypoint": [
+                "bash",
+                "artifact/run.sh"
+            ],
+            "Cmd": [
+                "smoke",
+                "/results/smoke"
+            ],
+            "WorkingDir": "/artifact",
+            "Labels": {
+                "org.opencontainers.image.source": "https://github.com/rust-lang/docker-rust"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 5023087108,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f77cd126bcdfedb7ff4e195153ee4ee6ac48cbd420cdb5a74595148f70839557",
+                "sha256:881e9a2631bef0498cf356a846f379e423cbfbf4dc18cc33d403952fdb8485d4",
+                "sha256:7c3c6c0e7920cd95ff3cd4b1c27f16f2cc95ce1476526b243cda0ab17ce621e7",
+                "sha256:615dfee08a6cb44800f56db6a24db3816c61b661af488693c90c47465ae2fb69",
+                "sha256:c975b13ec30f03834a02f1205303752a6fcaefbe86d2143f3f382f2a0fc3e8e3",
+                "sha256:65fc9b7eaab7a16afc9e6b5bedf006b163d1c4957503490e4c956e6c49be66ff",
+                "sha256:afa4016a93caa4199762ad3df79b38660942be35fdaf8cafad1d8e6f227a49fb",
+                "sha256:a4d8f0d3e69a730dffb03f7229c0e65ed6482b874a5c4a8dbfdd3a512aefdae9",
+                "sha256:0747cae7a5234f68d41b33d35ee4ac344e63095fbc3c57748c2a3f66210f72bb",
+                "sha256:7033e6e9da1511f7d583e5b35ebdbc2f8df18c4ffbd9add59273495661df68da"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-01T07:16:14.570684397Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:8a3b9faef126915ca70f4f88bf170fa00b0280773a7a91ada310cadb0f278361",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "zh0itfwow9buoj7eului117hv",
+                    "CreatedAt": "2026-12-01T02:16:24.179121989-05:00"
+                }
+            ]
+        }
+    }
+]

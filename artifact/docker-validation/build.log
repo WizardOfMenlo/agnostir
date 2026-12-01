@@ -1,0 +1,496 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.26kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/rust:1.92.0-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 153B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/rust:1.92.0-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2
+#5 resolve docker.io/library/rust:1.92.0-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2
+#5 resolve docker.io/library/rust:1.92.0-bookworm@sha256:e90e846de4124376164ddfbaab4b0774c7bdeef5e738866295e5a90a34a307a2 0.0s done
+#5 DONE 0.4s
+
+#4 [internal] load build context
+#4 transferring context: 332.00MB 2.4s done
+#4 DONE 2.6s
+
+#6 [2/6] RUN rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list     && printf 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/%s/ bookworm main\n' "20261016T000000Z" > /etc/apt/sources.list     && printf 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian-security/%s/ bookworm-security main\n' "20261016T000000Z" >> /etc/apt/sources.list     && apt-get -o Acquire::Check-Valid-Until=false update     && apt-get install -y --no-install-recommends python3=3.11.2-1+b1 python3-venv=3.11.2-1+b1     && rm -rf /var/lib/apt/lists/* && python3 -m venv /opt/analysis
+#6 0.716 Get:1 https://snapshot.debian.org/archive/debian/20261016T000000Z bookworm InRelease [151 kB]
+#6 0.856 Get:2 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security InRelease [34.8 kB]
+#6 1.260 Get:3 https://snapshot.debian.org/archive/debian/20261016T000000Z bookworm/main amd64 Packages [8790 kB]
+#6 1.630 Get:4 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 Packages [353 kB]
+#6 2.208 Fetched 9329 kB in 2s (4948 kB/s)
+#6 2.208 Reading package lists...
+#6 2.530 Reading package lists...
+#6 2.838 Building dependency tree...
+#6 2.906 Reading state information...
+#6 2.972 python3 is already the newest version (3.11.2-1+b1).
+#6 2.972 python3 set to manually installed.
+#6 2.972 The following additional packages will be installed:
+#6 2.973   libpython3.11-minimal libpython3.11-stdlib python3-pip-whl
+#6 2.973   python3-setuptools-whl python3.11 python3.11-minimal python3.11-venv
+#6 2.973 Suggested packages:
+#6 2.973   python3.11-doc binfmt-support
+#6 3.007 The following NEW packages will be installed:
+#6 3.007   python3-pip-whl python3-setuptools-whl python3-venv python3.11-venv
+#6 3.007 The following packages will be upgraded:
+#6 3.008   libpython3.11-minimal libpython3.11-stdlib python3.11 python3.11-minimal
+#6 4.207 4 upgraded, 4 newly installed, 0 to remove and 107 not upgraded.
+#6 4.207 Need to get 8086 kB of archives.
+#6 4.207 After this operation, 3180 kB of additional disk space will be used.
+#6 4.207 Get:1 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 python3.11 amd64 3.11.2-6+deb12u9 [575 kB]
+#6 4.271 Get:2 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u9 [1798 kB]
+#6 4.326 Get:3 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u9 [2055 kB]
+#6 4.373 Get:4 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u9 [821 kB]
+#6 4.387 Get:5 https://snapshot.debian.org/archive/debian/20261016T000000Z bookworm/main amd64 python3-pip-whl all 23.0.1+dfsg-1 [1717 kB]
+#6 4.596 Get:6 https://snapshot.debian.org/archive/debian/20261016T000000Z bookworm/main amd64 python3-setuptools-whl all 66.1.1-1+deb12u2 [1112 kB]
+#6 4.958 Get:7 https://snapshot.debian.org/archive/debian-security/20261016T000000Z bookworm-security/main amd64 python3.11-venv amd64 3.11.2-6+deb12u9 [5896 B]
+#6 4.960 Get:8 https://snapshot.debian.org/archive/debian/20261016T000000Z bookworm/main amd64 python3-venv amd64 3.11.2-1+b1 [1200 B]
+#6 5.076 debconf: delaying package configuration, since apt-utils is not installed
+#6 5.108 Fetched 8086 kB in 2s (4145 kB/s)
+#6 5.151 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 23258 files and directories currently installed.)
+#6 5.164 Preparing to unpack .../0-python3.11_3.11.2-6+deb12u9_amd64.deb ...
+#6 5.266 Unpacking python3.11 (3.11.2-6+deb12u9) over (3.11.2-6+deb12u6) ...
+#6 5.471 Preparing to unpack .../1-libpython3.11-stdlib_3.11.2-6+deb12u9_amd64.deb ...
+#6 5.539 Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) over (3.11.2-6+deb12u6) ...
+#6 8.100 Preparing to unpack .../2-python3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#6 8.143 Unpacking python3.11-minimal (3.11.2-6+deb12u9) over (3.11.2-6+deb12u6) ...
+#6 8.402 Preparing to unpack .../3-libpython3.11-minimal_3.11.2-6+deb12u9_amd64.deb ...
+#6 8.490 Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) over (3.11.2-6+deb12u6) ...
+#6 10.75 Selecting previously unselected package python3-pip-whl.
+#6 10.75 Preparing to unpack .../4-python3-pip-whl_23.0.1+dfsg-1_all.deb ...
+#6 10.76 Unpacking python3-pip-whl (23.0.1+dfsg-1) ...
+#6 10.88 Selecting previously unselected package python3-setuptools-whl.
+#6 10.88 Preparing to unpack .../5-python3-setuptools-whl_66.1.1-1+deb12u2_all.deb ...
+#6 10.89 Unpacking python3-setuptools-whl (66.1.1-1+deb12u2) ...
+#6 11.01 Selecting previously unselected package python3.11-venv.
+#6 11.01 Preparing to unpack .../6-python3.11-venv_3.11.2-6+deb12u9_amd64.deb ...
+#6 11.02 Unpacking python3.11-venv (3.11.2-6+deb12u9) ...
+#6 11.09 Selecting previously unselected package python3-venv.
+#6 11.09 Preparing to unpack .../7-python3-venv_3.11.2-1+b1_amd64.deb ...
+#6 11.10 Unpacking python3-venv (3.11.2-1+b1) ...
+#6 11.19 Setting up python3-setuptools-whl (66.1.1-1+deb12u2) ...
+#6 11.23 Setting up python3-pip-whl (23.0.1+dfsg-1) ...
+#6 11.27 Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u9) ...
+#6 11.32 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#6 11.73 Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u9) ...
+#6 11.77 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#6 12.21 Setting up python3.11-venv (3.11.2-6+deb12u9) ...
+#6 12.28 Setting up python3-venv (3.11.2-1+b1) ...
+#6 DONE 14.4s
+
+#7 [3/6] WORKDIR /artifact
+#7 DONE 0.2s
+
+#8 [4/6] COPY . .
+#8 DONE 2.5s
+
+#9 [5/6] RUN if [ -d dependencies/wheels ]; then       python -m pip install --no-index --find-links dependencies/wheels -r requirements-analysis.txt;     else python -m pip install --no-cache-dir -r requirements-analysis.txt; fi
+#9 1.081 Looking in links: dependencies/wheels
+#9 1.089 Processing ./dependencies/wheels/numpy-2.4.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+#9 1.107 Processing ./dependencies/wheels/scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+#9 1.191 Installing collected packages: numpy, scipy
+#9 4.544 Successfully installed numpy-2.4.1 scipy-1.17.0
+#9 DONE 4.8s
+
+#10 [6/6] RUN if [ -d dependencies/vendor ]; then       mkdir -p .cargo && cp dependencies/cargo-config.toml .cargo/config.toml;     fi     && cargo build --locked --release --bin interleaved_iopp --bin compare_iopps     && cargo test --release --locked --lib --no-run     && cargo test --release --locked --lib --no-default-features --no-run     && python -B artifact/provenance/verify.py     && rustc -Vv > artifact/container-compiler.txt     && python -m pip freeze > artifact/container-python.txt     && dpkg-query -W > artifact/container-system-packages.txt
+#10 0.388 info: syncing channel updates for '1.92.0-x86_64-unknown-linux-gnu'
+#10 0.650 info: latest update on 2025-12-11, rust version 1.92.0 (ded5c06cf 2025-12-08)
+#10 0.672 info: downloading component 'clippy'
+#10 0.998 info: downloading component 'rustfmt'
+#10 1.192 info: installing component 'clippy'
+#10 1.529 info: installing component 'rustfmt'
+#10 2.218    Compiling proc-macro2 v1.0.104
+#10 2.218    Compiling unicode-ident v1.0.22
+#10 2.218    Compiling quote v1.0.42
+#10 2.218    Compiling autocfg v1.5.0
+#10 2.219    Compiling zerocopy v0.8.31
+#10 2.220    Compiling cfg-if v1.0.4
+#10 2.220    Compiling either v1.15.0
+#10 2.221    Compiling once_cell v1.21.3
+#10 2.222    Compiling crossbeam-utils v0.8.21
+#10 2.222    Compiling paste v1.0.15
+#10 2.222    Compiling rayon-core v1.13.0
+#10 2.224    Compiling libc v0.2.179
+#10 2.224    Compiling getrandom v0.3.4
+#10 2.226    Compiling serde_core v1.0.228
+#10 2.227    Compiling serde v1.0.228
+#10 2.232    Compiling pin-project-lite v0.2.16
+#10 2.268    Compiling strength_reduce v0.2.4
+#10 2.284    Compiling version_check v0.9.5
+#10 2.288    Compiling scopeguard v1.2.0
+#10 2.333    Compiling lock_api v0.4.14
+#10 2.355    Compiling itertools v0.14.0
+#10 2.358    Compiling typenum v1.19.0
+#10 2.410    Compiling tracing-core v0.1.36
+#10 2.445    Compiling rand_core v0.6.4
+#10 2.448    Compiling arrayvec v0.7.6
+#10 2.452    Compiling allocator-api2 v0.2.21
+#10 2.550    Compiling num-traits v0.2.19
+#10 2.554    Compiling spin v0.10.0
+#10 2.563    Compiling generic-array v0.14.7
+#10 2.579    Compiling ahash v0.8.12
+#10 2.588    Compiling itertools v0.13.0
+#10 2.704    Compiling regex-syntax v0.8.8
+#10 2.720    Compiling shlex v1.3.0
+#10 2.734    Compiling utf8parse v0.2.2
+#10 2.794    Compiling thiserror v2.0.17
+#10 2.848    Compiling find-msvc-tools v0.1.7
+#10 2.861    Compiling anstyle-parse v0.2.7
+#10 2.946    Compiling crossbeam-epoch v0.9.18
+#10 3.094    Compiling hashbrown v0.15.5
+#10 3.166    Compiling cc v1.2.52
+#10 3.204    Compiling syn v2.0.113
+#10 3.207    Compiling crossbeam-deque v0.8.6
+#10 3.271    Compiling lazy_static v1.5.0
+#10 3.393    Compiling num-integer v0.1.46
+#10 3.429    Compiling anstyle-query v1.1.5
+#10 3.481    Compiling anstyle v1.0.13
+#10 3.628    Compiling num-bigint v0.4.6
+#10 3.727    Compiling is_terminal_polyfill v1.70.2
+#10 3.742    Compiling colorchoice v1.0.4
+#10 3.774    Compiling transpose v0.2.3
+#10 3.802    Compiling log v0.4.29
+#10 3.821    Compiling anstream v0.6.21
+#10 3.843    Compiling rand_core v0.9.3
+#10 3.869    Compiling rayon v1.11.0
+#10 3.916    Compiling crypto-common v0.1.7
+#10 3.949    Compiling tracing-log v0.2.0
+#10 3.993    Compiling digest v0.10.7
+#10 4.023    Compiling regex-automata v0.4.13
+#10 4.080    Compiling sharded-slab v0.1.7
+#10 4.086    Compiling thread_local v1.1.9
+#10 4.096    Compiling heck v0.5.0
+#10 4.111    Compiling nu-ansi-term v0.50.3
+#10 4.275    Compiling strsim v0.11.1
+#10 4.356    Compiling smallvec v1.15.1
+#10 4.383    Compiling clap_lex v0.7.6
+#10 4.483    Compiling ppv-lite86 v0.2.21
+#10 4.503    Compiling blake3 v1.8.3
+#10 4.591    Compiling libm v0.2.15
+#10 4.637    Compiling clap_builder v4.5.54
+#10 4.737    Compiling cpufeatures v0.2.17
+#10 4.775    Compiling equivalent v1.0.2
+#10 4.800    Compiling foldhash v0.2.0
+#10 4.824    Compiling constant_time_eq v0.4.2
+#10 4.828    Compiling arrayref v0.3.9
+#10 4.844    Compiling rand_chacha v0.9.0
+#10 4.864    Compiling rand_chacha v0.3.1
+#10 4.883    Compiling hashbrown v0.16.1
+#10 5.100    Compiling rand v0.9.2
+#10 5.156    Compiling rand v0.8.5
+#10 5.669    Compiling ark-std v0.5.0
+#10 6.346    Compiling p3-maybe-rayon v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 6.408    Compiling matchers v0.2.0
+#10 6.486    Compiling voracious_radix_sort v1.2.0
+#10 7.003    Compiling tracing-attributes v0.1.31
+#10 7.004    Compiling serde_derive v1.0.228
+#10 7.004    Compiling enum-ordinalize-derive v4.3.2
+#10 7.004    Compiling zeroize_derive v1.4.3
+#10 7.008    Compiling ark-serialize-derive v0.5.0
+#10 7.008    Compiling ark-ff-asm v0.5.0
+#10 7.021    Compiling ark-ff-macros v0.5.0
+#10 7.090    Compiling thiserror-impl v2.0.17
+#10 7.118    Compiling clap_derive v4.5.49
+#10 7.342    Compiling ark-serialize v0.5.0
+#10 7.407    Compiling enum-ordinalize v4.3.2
+#10 7.427    Compiling zeroize v1.8.2
+#10 7.441    Compiling educe v0.6.0
+#10 8.204    Compiling tracing v0.1.44
+#10 8.387    Compiling tracing-subscriber v0.3.22
+#10 8.488    Compiling clap v4.5.54
+#10 9.080    Compiling ark-ff v0.5.0
+#10 9.754    Compiling tracing-forest v0.3.0
+#10 10.07    Compiling p3-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 10.08    Compiling bincode v1.3.3
+#10 10.25    Compiling p3-field v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 10.94    Compiling p3-matrix v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 10.94    Compiling p3-symmetric v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.16    Compiling p3-dft v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.16    Compiling p3-multilinear-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.16    Compiling p3-interpolation v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.65    Compiling p3-mds v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.77    Compiling p3-poseidon2 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 11.86    Compiling p3-monty-31 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.32    Compiling p3-challenger v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.57    Compiling p3-commit v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.57    Compiling p3-goldilocks v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.57    Compiling p3-baby-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.57    Compiling p3-koala-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 12.80    Compiling p3-merkle-tree v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 18.50    Compiling ark-poly v0.5.0
+#10 19.41    Compiling ark-ec v0.5.0
+#10 20.68    Compiling ark-secp256k1 v0.5.0
+#10 20.68    Compiling ark-bls12-381 v0.5.0
+#10 21.01    Compiling era-codes v0.1.0 (/artifact)
+#10 21.89 warning: unreachable `pub` item
+#10 21.89  --> src/commit/mod.rs:1:1
+#10 21.89   |
+#10 21.89 1 | pub mod codes;
+#10 21.89   | ---^^^^^^^^^^
+#10 21.89   | |
+#10 21.89   | help: consider restricting its visibility: `pub(crate)`
+#10 21.89   |
+#10 21.89   = help: or consider exporting it for use by other crates
+#10 21.89   = note: requested on the command line with `-W unreachable-pub`
+#10 21.89 
+#10 21.89 warning: unreachable `pub` item
+#10 21.89  --> src/commit/mod.rs:2:1
+#10 21.89   |
+#10 21.89 2 | pub mod merkle;
+#10 21.89   | ---^^^^^^^^^^^
+#10 21.89   | |
+#10 21.89   | help: consider restricting its visibility: `pub(crate)`
+#10 21.89   |
+#10 21.89   = help: or consider exporting it for use by other crates
+#10 21.89 
+#10 21.90 warning: unreachable `pub` item
+#10 21.90   --> src/commit/merkle.rs:31:1
+#10 21.90    |
+#10 21.90 31 | pub fn blake3_merkle_root(leaves: &[[u8; 32]]) -> [u8; 32] {
+#10 21.90    | ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#10 21.90    | |
+#10 21.90    | help: consider restricting its visibility: `pub(crate)`
+#10 21.90    |
+#10 21.90    = help: or consider exporting it for use by other crates
+#10 21.90 
+#10 27.67 warning: `era-codes` (lib) generated 3 warnings (run `cargo fix --lib -p era-codes` to apply 3 suggestions)
+#10 28.96     Finished `release` profile [optimized + debuginfo] target(s) in 27.05s
+#10 29.23    Compiling zerocopy v0.8.31
+#10 29.23    Compiling libc v0.2.179
+#10 29.23    Compiling either v1.15.0
+#10 29.23    Compiling num-traits v0.2.19
+#10 29.24    Compiling regex-syntax v0.8.8
+#10 29.24    Compiling rustix v1.1.3
+#10 29.24    Compiling zerocopy-derive v0.8.31
+#10 29.24    Compiling zmij v1.0.14
+#10 29.24    Compiling bitflags v2.10.0
+#10 29.24    Compiling linux-raw-sys v0.11.0
+#10 29.24    Compiling serde_json v1.0.149
+#10 29.25    Compiling alloca v0.4.0
+#10 29.25    Compiling fastrand v2.3.0
+#10 29.25    Compiling itoa v1.0.17
+#10 29.25    Compiling ciborium-io v0.2.2
+#10 29.25    Compiling plotters-backend v0.3.7
+#10 29.31    Compiling memchr v2.7.6
+#10 29.37    Compiling cast v0.3.0
+#10 29.41    Compiling rayon v1.11.0
+#10 29.41    Compiling itertools v0.14.0
+#10 29.47    Compiling itertools v0.13.0
+#10 29.52    Compiling plotters-svg v0.3.7
+#10 29.52    Compiling quick-error v1.2.3
+#10 29.55    Compiling fnv v1.0.7
+#10 29.58    Compiling bit-vec v0.8.0
+#10 29.59    Compiling same-file v1.0.6
+#10 29.63    Compiling anes v0.1.6
+#10 29.65    Compiling unarray v0.1.4
+#10 29.67    Compiling walkdir v2.5.0
+#10 29.71    Compiling oorandom v11.1.5
+#10 29.80    Compiling bit-set v0.8.0
+#10 30.24    Compiling num-integer v0.1.46
+#10 30.24    Compiling plotters v0.3.7
+#10 30.44    Compiling num-bigint v0.4.6
+#10 30.44    Compiling transpose v0.2.3
+#10 30.59    Compiling getrandom v0.3.4
+#10 30.59    Compiling wait-timeout v0.2.1
+#10 30.59    Compiling page_size v0.6.0
+#10 30.69    Compiling rand_core v0.9.3
+#10 30.77    Compiling tinytemplate v1.2.1
+#10 30.83    Compiling rand_xorshift v0.4.0
+#10 31.22    Compiling regex-automata v0.4.13
+#10 31.24    Compiling criterion-plot v0.8.1
+#10 31.32    Compiling tempfile v3.24.0
+#10 31.65    Compiling rusty-fork v0.3.1
+#10 31.91    Compiling p3-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 31.96    Compiling p3-maybe-rayon v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 32.02    Compiling voracious_radix_sort v1.2.0
+#10 32.22    Compiling ppv-lite86 v0.2.21
+#10 32.22    Compiling ahash v0.8.12
+#10 32.23    Compiling half v2.7.1
+#10 32.53    Compiling ciborium-ll v0.2.2
+#10 32.57    Compiling rand_chacha v0.9.0
+#10 32.76    Compiling rand_chacha v0.3.1
+#10 32.79    Compiling rand v0.9.2
+#10 32.82    Compiling ciborium v0.2.2
+#10 32.95    Compiling rand v0.8.5
+#10 33.29    Compiling p3-field v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 33.29    Compiling proptest v1.9.0
+#10 33.33    Compiling ark-std v0.5.0
+#10 33.37    Compiling ark-serialize v0.5.0
+#10 33.53    Compiling ark-ff v0.5.0
+#10 33.81    Compiling p3-matrix v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 33.81    Compiling p3-symmetric v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 33.85    Compiling matchers v0.2.0
+#10 33.85    Compiling regex v1.12.2
+#10 33.89    Compiling tracing-subscriber v0.3.22
+#10 34.08    Compiling p3-dft v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 34.08    Compiling p3-interpolation v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 34.08    Compiling p3-multilinear-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 34.12    Compiling criterion v0.8.1
+#10 34.69    Compiling p3-mds v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 34.82    Compiling p3-poseidon2 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 34.93    Compiling p3-monty-31 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 35.49    Compiling p3-challenger v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 35.87    Compiling p3-commit v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 35.90    Compiling p3-goldilocks v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 35.96    Compiling p3-baby-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 36.02    Compiling p3-koala-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 36.05    Compiling tracing-forest v0.3.0
+#10 36.21    Compiling p3-merkle-tree v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 44.94    Compiling ark-poly v0.5.0
+#10 46.00    Compiling ark-ec v0.5.0
+#10 47.27    Compiling ark-bls12-381 v0.5.0
+#10 47.27    Compiling ark-secp256k1 v0.5.0
+#10 49.31    Compiling era-codes v0.1.0 (/artifact)
+#10 49.98 warning: unused import: `Field`
+#10 49.98    --> src/lib.rs:576:32
+#10 49.98     |
+#10 49.98 576 |         use ark_ff::{FftField, Field};
+#10 49.98     |                                ^^^^^
+#10 49.98     |
+#10 49.98     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#10 49.98 
+#10 50.49 warning: unreachable `pub` item
+#10 50.49  --> src/commit/mod.rs:1:1
+#10 50.49   |
+#10 50.49 1 | pub mod codes;
+#10 50.49   | ---^^^^^^^^^^
+#10 50.49   | |
+#10 50.49   | help: consider restricting its visibility: `pub(crate)`
+#10 50.49   |
+#10 50.49   = help: or consider exporting it for use by other crates
+#10 50.49   = note: requested on the command line with `-W unreachable-pub`
+#10 50.49 
+#10 50.49 warning: unreachable `pub` item
+#10 50.49  --> src/commit/mod.rs:2:1
+#10 50.49   |
+#10 50.49 2 | pub mod merkle;
+#10 50.49   | ---^^^^^^^^^^^
+#10 50.49   | |
+#10 50.49   | help: consider restricting its visibility: `pub(crate)`
+#10 50.49   |
+#10 50.49   = help: or consider exporting it for use by other crates
+#10 50.49 
+#10 50.49 warning: unreachable `pub` item
+#10 50.49   --> src/commit/merkle.rs:31:1
+#10 50.49    |
+#10 50.49 31 | pub fn blake3_merkle_root(leaves: &[[u8; 32]]) -> [u8; 32] {
+#10 50.49    | ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#10 50.49    | |
+#10 50.49    | help: consider restricting its visibility: `pub(crate)`
+#10 50.49    |
+#10 50.49    = help: or consider exporting it for use by other crates
+#10 50.49 
+#10 62.58 warning: `era-codes` (lib test) generated 4 warnings (run `cargo fix --lib -p era-codes --tests` to apply 3 suggestions)
+#10 62.58     Finished `release` profile [optimized + debuginfo] target(s) in 33.56s
+#10 62.59   Executable unittests src/lib.rs (target/release/deps/era_codes-b4e33d07ffcb0cad)
+#10 62.76    Compiling tracing-core v0.1.36
+#10 62.76    Compiling p3-maybe-rayon v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 62.76    Compiling once_cell v1.21.3
+#10 62.77    Compiling rand v0.9.2
+#10 62.77    Compiling p3-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 62.77    Compiling ppv-lite86 v0.2.21
+#10 62.77    Compiling thiserror v2.0.17
+#10 62.77    Compiling regex-automata v0.4.13
+#10 62.77    Compiling clap_builder v4.5.54
+#10 62.87    Compiling ahash v0.8.12
+#10 62.87    Compiling tempfile v3.24.0
+#10 62.99    Compiling tracing v0.1.44
+#10 63.00    Compiling rand_chacha v0.3.1
+#10 63.00    Compiling rand_chacha v0.9.0
+#10 63.02    Compiling rusty-fork v0.3.1
+#10 63.13    Compiling rand v0.8.5
+#10 63.20    Compiling p3-field v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 63.20    Compiling proptest v1.9.0
+#10 63.56    Compiling ark-std v0.5.0
+#10 63.59    Compiling ark-serialize v0.5.0
+#10 63.77    Compiling p3-matrix v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 63.77    Compiling p3-symmetric v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 63.78    Compiling ark-ff v0.5.0
+#10 63.98    Compiling p3-dft v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 63.98    Compiling p3-multilinear-util v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 63.98    Compiling p3-interpolation v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 64.04    Compiling regex v1.12.2
+#10 64.38    Compiling p3-mds v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 64.41    Compiling clap v4.5.54
+#10 64.44    Compiling criterion v0.8.1
+#10 64.53    Compiling p3-poseidon2 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 64.64    Compiling p3-monty-31 v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.17    Compiling p3-challenger v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.39    Compiling p3-commit v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.39    Compiling p3-koala-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.39    Compiling p3-goldilocks v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.39    Compiling p3-baby-bear v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 65.61    Compiling p3-merkle-tree v0.4.1 (https://github.com/Plonky3/Plonky3.git?rev=a9d5bbb#a9d5bbb5)
+#10 72.53    Compiling ark-poly v0.5.0
+#10 73.03    Compiling ark-ec v0.5.0
+#10 73.98    Compiling ark-secp256k1 v0.5.0
+#10 73.98    Compiling ark-bls12-381 v0.5.0
+#10 74.51    Compiling era-codes v0.1.0 (/artifact)
+#10 75.17 warning: unused import: `Field`
+#10 75.17    --> src/lib.rs:576:32
+#10 75.17     |
+#10 75.17 576 |         use ark_ff::{FftField, Field};
+#10 75.17     |                                ^^^^^
+#10 75.17     |
+#10 75.17     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+#10 75.17 
+#10 75.67 warning: unreachable `pub` item
+#10 75.67  --> src/commit/mod.rs:1:1
+#10 75.67   |
+#10 75.67 1 | pub mod codes;
+#10 75.67   | ---^^^^^^^^^^
+#10 75.67   | |
+#10 75.67   | help: consider restricting its visibility: `pub(crate)`
+#10 75.67   |
+#10 75.67   = help: or consider exporting it for use by other crates
+#10 75.67   = note: requested on the command line with `-W unreachable-pub`
+#10 75.67 
+#10 75.67 warning: unreachable `pub` item
+#10 75.67  --> src/commit/mod.rs:2:1
+#10 75.67   |
+#10 75.67 2 | pub mod merkle;
+#10 75.67   | ---^^^^^^^^^^^
+#10 75.67   | |
+#10 75.67   | help: consider restricting its visibility: `pub(crate)`
+#10 75.67   |
+#10 75.67   = help: or consider exporting it for use by other crates
+#10 75.67 
+#10 75.68 warning: unreachable `pub` item
+#10 75.68   --> src/commit/merkle.rs:31:1
+#10 75.68    |
+#10 75.68 31 | pub fn blake3_merkle_root(leaves: &[[u8; 32]]) -> [u8; 32] {
+#10 75.68    | ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#10 75.68    | |
+#10 75.68    | help: consider restricting its visibility: `pub(crate)`
+#10 75.68    |
+#10 75.68    = help: or consider exporting it for use by other crates
+#10 75.68 
+#10 84.07 warning: `era-codes` (lib test) generated 4 warnings (run `cargo fix --lib -p era-codes --tests` to apply 3 suggestions)
+#10 84.07     Finished `release` profile [optimized + debuginfo] target(s) in 21.43s
+#10 84.08   Executable unittests src/lib.rs (target/release/deps/era_codes-1ef2637164dca007)
+#10 84.13 {"verified_source_archives": 2, "comparisons": ["comparison-corrected.json", "comparison-submitted-711dd8c.json"]}
+#10 DONE 84.6s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 30.6s done
+#11 exporting manifest sha256:92281f67173f66e3e0a23eecf9fbdbd73f3dcf539445fae0e0da463d594afdc8 0.0s done
+#11 exporting config sha256:ccc95b4fd92936abf699d84ba626b6762f2ec44e84bc2bd9376c2311868de21f 0.0s done
+#11 exporting attestation manifest sha256:9629e75b830971bae6ec410a9e476e161dd52d37360327ed78bc96dc477604f9
+#11 exporting attestation manifest sha256:9629e75b830971bae6ec410a9e476e161dd52d37360327ed78bc96dc477604f9 0.1s done
+#11 exporting manifest list sha256:8a3b9faef126915ca70f4f88bf170fa00b0280773a7a91ada310cadb0f278361 0.1s done
+#11 naming to docker.io/library/era-codes-artifact:figure7-validation-20261201
+#11 naming to docker.io/library/era-codes-artifact:figure7-validation-20261201 done
+#11 unpacking to docker.io/library/era-codes-artifact:figure7-validation-20261201
+#11 unpacking to docker.io/library/era-codes-artifact:figure7-validation-20261201 9.6s done
+#11 DONE 40.5s

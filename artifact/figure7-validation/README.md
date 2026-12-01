@@ -30,4 +30,24 @@ unchanged. These are analytical estimates, not new serialized proof results.
 The [receipt](receipt.json) records the validation scope and source identities.
 The original distance cache and recovered legacy script are unchanged. The
 paper files are untouched; the updated manuscript patch remains unapplied and
-passed `git apply --check`. No new large proof run or Docker build is claimed.
+passed `git apply --check`. No new large proof run is claimed.
+
+## Subsequent revised Docker validation
+
+The revised Docker recipe passed validation on **2026-12-01** on the author's
+Windows desktop through Ubuntu WSL2, `linux/amd64`, using Docker **29.10.1**.
+The tested input was the frozen `era-codes-artifact-20261201-figure7.tar.gz`,
+commit `23bde1997d81901803eea78c2f5e7029ca900154`, SHA-256
+`1de7f113283acac7d82d8201a6098fc880047e7a6a50dbe534ec6df28a45f988`.
+It passed **218** analytical comparisons and **226** fresh `paper22` comparisons.
+All four Table 3 and six smoke proof hashes matched their references; Rust tests
+passed **204 parallel / 203 serial**, and Python suites passed **25 distance,
+2 model and 12 artifact** tests. Runtime containers used `--network none`;
+image/toolchain and Debian-package acquisition during setup/build used networking.
+See the separate [Docker validation record](../docker-validation/README.md).
+
+The original native receipt remains unchanged. The tested archive and its tag
+remain frozen at `23bde19`; this documentation follow-up records the subsequent
+validation without rebuilding or retagging it. Revised arm64 validation was not
+rerun; the earlier arm64 success applies to the historical recipe. Neither
+validation includes a new `2^28` run or the optional smaller complete-IOPP candidate.
