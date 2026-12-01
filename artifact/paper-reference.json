@@ -251,31 +251,36 @@
       "message_log": 24,
       "baseline_kb": 3376.288,
       "historical_era_kb": 2524.096,
-      "corrected_era_kb": 5362.784
+      "corrected_era_kb": 2599.616,
+      "restricted_era_kb": 5362.784
     },
     {
       "message_log": 26,
       "baseline_kb": 4507.392,
       "historical_era_kb": 2879.008,
-      "corrected_era_kb": 2937.408
+      "corrected_era_kb": 2937.408,
+      "restricted_era_kb": 2937.408
     },
     {
       "message_log": 28,
       "baseline_kb": 5917.856,
       "historical_era_kb": 3300.576,
-      "corrected_era_kb": 3341.504
+      "corrected_era_kb": 3341.504,
+      "restricted_era_kb": 3341.504
     },
     {
       "message_log": 30,
       "baseline_kb": 7668.16,
       "historical_era_kb": 3673.856,
-      "corrected_era_kb": 3690.016
+      "corrected_era_kb": 3690.016,
+      "restricted_era_kb": 3690.016
     },
     {
       "message_log": 32,
       "baseline_kb": 9846.56,
       "historical_era_kb": 4008.864,
-      "corrected_era_kb": 4013.728
+      "corrected_era_kb": 4013.728,
+      "restricted_era_kb": 4013.728
     }
   ],
   "search": {
@@ -286,5 +291,5 @@
     "threads": 16,
     "message_log": 28
   },
-  "figure7_correction": "All historical ERA candidates use equal-size input/output chains, outside the strict-shrink construction. Current corrected values use the strict chain generator; not actual serialized proof lengths."
+  "figure7_correction": "Historical ERA candidates use equal-size input/output chains, outside the stated strict-shrink construction. Current strict values keep ERA exponents >=19 and allow terminal BaseFold exponent >=18. The earlier restricted strict search required both >=19; these are analytical estimates, not serialized proof lengths."
 }

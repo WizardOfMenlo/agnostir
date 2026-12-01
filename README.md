@@ -52,10 +52,12 @@ Native macOS Python wheels are not bundled. See the guide for Docker commands.
 
 ## Corrections and retained evidence
 
-**Figure 7 is corrected.** All five historical ERA candidates used equal-size
-input/output chains, outside the stated strict shrinking-chain construction.
-At `2^24`, the corrected estimate is **5,362.784 KB for ERA versus 3,376.288 KB
-for BaseFold**. These are analytical estimates, not serialized proof lengths.
+**Figure 7 is corrected.** Historical ERA candidates used equal-size chains.
+The strict optimizer now separates the ERA minimum exponent `19` from terminal
+BaseFold's minimum `18` (`--min-basefold-k-exp`, default `18`). At `2^24`, the
+strict `(19,18)` estimate is **2,599.616 KB for ERA versus 3,376.288 KB for BaseFold**.
+The earlier 5,362.784 KB result restricted the terminal minimum to `19`.
+These are analytical estimates, not serialized proof lengths.
 The [correction record](artifact/paper-corrections.md) explains the legacy
 reproducer, whose exact original producing revision is not established, and
 provides the prepared manuscript changes. No paper TeX edits are applied here.
@@ -72,7 +74,7 @@ The baseline is a local recursive BaseFold implementation. See [scientific
 qualifications](artifact/changes.md), [reference results](artifact/results.md),
 and the [reviewer response](artifact/REVIEWER_RESPONSE.md).
 
-Release identifier: `era-codes-artifact-20261130-review`; intended repository tag:
-`artifact-2026-11-30-review`. The finalized distribution's `SOURCE_VERSION.json`
+Release identifier: `era-codes-artifact-20261201-figure7`; intended repository tag:
+`artifact-2026-12-01-figure7`. The finalized distribution's `SOURCE_VERSION.json`
 and `SHA256SUMS` identify its exact contents. This README makes no tag-push or
 public-upload claim. The distribution links to the paper and contains no paper PDF.

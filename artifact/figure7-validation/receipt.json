@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "machine": "author MacBook, macOS arm64",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "command": "PYTHON=python3 bash artifact/run.sh paper results/figure7-terminal18-20261201",
+  "distance_and_optimizer_tests": 25,
+  "artifact_tests": 12,
+  "paper_comparison_checks": 218,
+  "paper_comparison_passed": true,
+  "manuscript_patch": "unapplied; git apply --check passed against the reviewed sibling checkout",
+  "scope": "Analytical optimizer update only; no new Rust proof measurements or Docker rebuild.",
+  "source_sha256": {
+    "proof-size-estimate.py": "5b152a3a848ec4ab22febb601f621c015144949565ce79b8f6d5a359d7d2db68",
+    "artifact/reproduce_paper.py": "8fe00c428fdd558eaf4081efa37204c5807e8ff5347303a8ce2f29d29557bfad",
+    "artifact/paper-reference.json": "6e32bf5e5efadaab763d8f52c5f504f7035953b592caad32d57fca8917b873af",
+    "precomputed_distances.txt": "9b2a9be207986ae62fdda1e6b62a16de3b0494eed9e63359a4ea48f144069491",
+    "artifact/paper-results/legacy-estimator-e508d24.py": "b52e46b064ca5493ae680e6823999fe1bd727109c6b3a18cf2a2e2e9813ac462",
+    "distance-analysis/test_proof_size_estimate.py": "1bc44bdaee47bc9cc0b74666b4375d4a1a89ff0ad289c25181c834c3c8681640",
+    "artifact/test_reproduce_paper.py": "1050e0cc62b3f3371adb850fc3fcf6c8ba485592f721e5e04ab3ce00546f7e65"
+  }
+}

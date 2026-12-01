@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="440" viewBox="0 0 620 440">
 <title>Corrected Figure 7: strict-shrink analytical proof-size model</title>
-<desc>All five ERA points regenerated with strictly decreasing message sizes. ERA exceeds BaseFold at message length 2^24. Decimal KB; not measured proof bytes.</desc>
+<desc>All five ERA points regenerated with strictly decreasing message sizes. Terminal BaseFold exponent may reach 18 while ERA exponents remain at least 19. ERA is smaller than BaseFold at all five sampled sizes. Decimal KB; not measured proof bytes.</desc>
 <rect width="620" height="440" fill="white"/>
 <g font-family="sans-serif" font-size="13" fill="#17212b">
 <rect x="88" y="366.000" width="482" height="1" fill="#dde2e8"/>
@@ -31,11 +31,11 @@
 <circle cx="329.000" cy="199.224" r="4" fill="#c53732"/>
 <circle cx="449.500" cy="149.897" r="4" fill="#c53732"/>
 <circle cx="570.000" cy="88.506" r="4" fill="#c53732"/>
-<polygon points="87.383,215.954 88.617,213.780 209.117,282.131 207.883,284.306" fill="#205cc4"/>
+<polygon points="88.098,293.984 87.902,291.492 208.402,281.972 208.598,284.465" fill="#205cc4"/>
 <polygon points="208.618,284.463 208.382,281.974 328.882,270.586 329.118,273.075" fill="#205cc4"/>
 <polygon points="329.102,273.076 328.898,270.584 449.398,260.763 449.602,263.255" fill="#205cc4"/>
 <polygon points="449.594,263.255 449.406,260.762 569.906,251.639 570.094,254.132" fill="#205cc4"/>
-<circle cx="88.000" cy="214.867" r="4" fill="#205cc4"/>
+<circle cx="88.000" cy="292.738" r="4" fill="#205cc4"/>
 <circle cx="208.500" cy="283.219" r="4" fill="#205cc4"/>
 <circle cx="329.000" cy="271.830" r="4" fill="#205cc4"/>
 <circle cx="449.500" cy="262.009" r="4" fill="#205cc4"/>

@@ -1,6 +1,6 @@
 --- a/sections/evaluation.tex
 +++ b/sections/evaluation.tex
-@@ -253,9 +253,15 @@
+@@ -253,9 +253,16 @@
  \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.6\textwidth]{figures/proof_size_vs_logk.pdf}
@@ -9,11 +9,12 @@
  \label{fig:proof-size-vs-logk}
  \end{figure}
 +
-+The curve enforces the strict-decrease requirement $k_{\fin}<k_0$ from \cref{sec:iopp-construction}.
-+The earlier curve admitted equal-size input and output messages at all five ERA points; those candidates lie outside the stated construction.
-+Recomputing the finite search under the strict constraint gives ERA estimates of $5.363$, $2.937$, $3.342$, $3.690$, and $4.014$ MB at message lengths $2^{24}$, $2^{26}$, $2^{28}$, $2^{30}$, and $2^{32}$, respectively (decimal MB).
-+At $2^{24}$, the corrected ERA estimate is therefore larger than BaseFold's $3.376$ MB; at the four larger sizes it is smaller.
-+This correction does not change the $2^{32}$ worked example or the measured results reported separately.
++The finite search enforces the strict-decrease requirement $k_{\fin}<k_0$ from \cref{sec:iopp-construction}, with ERA message exponents at least $19$ and terminal BaseFold message exponents at least $18$.
++The earlier curve admitted equal-size input and output messages at all five ERA points; those candidates lie outside the stated strict-decrease condition.
++At $2^{24}$, a shared lower exponent bound of $19$ excluded the strictly decreasing chain $(19,18)$ and yielded an estimate of $5.363$ MB.
++Separating the ERA and terminal BaseFold bounds gives ERA estimates of $2.600$, $2.937$, $3.342$, $3.690$, and $4.014$ MB at message lengths $2^{24}$, $2^{26}$, $2^{28}$, $2^{30}$, and $2^{32}$, respectively (decimal MB).
++At $2^{24}$ the new estimate is smaller than BaseFold's $3.376$ MB; ERA is also smaller at the four larger sampled sizes.
++These are optima within the recorded finite search space, not global bounds or measured serialized proof lengths. This update does not change the $2^{32}$ worked example or the separately reported measurements.
  
  \parhead{Comparison with BaseFold}
  For a fair comparison with BaseFold's IOPP, we optimize BaseFold's parameters for the same target soundness.
@@ -74,7 +75,7 @@
 -</svg>
 +<svg xmlns="http://www.w3.org/2000/svg" width="620" height="440" viewBox="0 0 620 440">
 +<title>Corrected Figure 7: strict-shrink analytical proof-size model</title>
-+<desc>All five ERA points regenerated with strictly decreasing message sizes. ERA exceeds BaseFold at message length 2^24. Decimal KB; not measured proof bytes.</desc>
++<desc>All five ERA points regenerated with strictly decreasing message sizes. Terminal BaseFold exponent may reach 18 while ERA exponents remain at least 19. ERA is smaller than BaseFold at all five sampled sizes. Decimal KB; not measured proof bytes.</desc>
 +<rect width="620" height="440" fill="white"/>
 +<g font-family="sans-serif" font-size="13" fill="#17212b">
 +<rect x="88" y="366.000" width="482" height="1" fill="#dde2e8"/>
@@ -105,11 +106,11 @@
 +<circle cx="329.000" cy="199.224" r="4" fill="#c53732"/>
 +<circle cx="449.500" cy="149.897" r="4" fill="#c53732"/>
 +<circle cx="570.000" cy="88.506" r="4" fill="#c53732"/>
-+<polygon points="87.383,215.954 88.617,213.780 209.117,282.131 207.883,284.306" fill="#205cc4"/>
++<polygon points="88.098,293.984 87.902,291.492 208.402,281.972 208.598,284.465" fill="#205cc4"/>
 +<polygon points="208.618,284.463 208.382,281.974 328.882,270.586 329.118,273.075" fill="#205cc4"/>
 +<polygon points="329.102,273.076 328.898,270.584 449.398,260.763 449.602,263.255" fill="#205cc4"/>
 +<polygon points="449.594,263.255 449.406,260.762 569.906,251.639 570.094,254.132" fill="#205cc4"/>
-+<circle cx="88.000" cy="214.867" r="4" fill="#205cc4"/>
++<circle cx="88.000" cy="292.738" r="4" fill="#205cc4"/>
 +<circle cx="208.500" cy="283.219" r="4" fill="#205cc4"/>
 +<circle cx="329.000" cy="271.830" r="4" fill="#205cc4"/>
 +<circle cx="449.500" cy="262.009" r="4" fill="#205cc4"/>

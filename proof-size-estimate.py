@@ -298,15 +298,27 @@ def generate_k_exponent_sequences(
     num_codeswitches: int,
     start_k_exp: int,
     min_k_exp: int,
+    min_basefold_k_exp: int | None = None,
 ) -> list[tuple[int, ...]]:
+    """Enumerate strict chains with separate ERA and terminal BaseFold floors.
+
+    Omitting the fourth argument retains the old shared-floor helper API.
+    Only the last exponent belongs to BaseFold; all earlier ones belong to ERA.
+    """
+    if num_codeswitches < 1:
+        raise ValueError("num_codeswitches must be positive")
+    if start_k_exp < min_k_exp:
+        return []
+    if min_basefold_k_exp is None:
+        min_basefold_k_exp = min_k_exp
     sequences: list[tuple[int, ...]] = []
     for middle in itertools.combinations(
         range(min_k_exp, start_k_exp),
-        num_codeswitches,
+        num_codeswitches - 1,
     ):
-        seq = (start_k_exp,) + tuple(reversed(middle))
-        if all(seq[i] > seq[i + 1] for i in range(len(seq) - 1)):
-            sequences.append(seq)
+        era_sequence = (start_k_exp,) + tuple(reversed(middle))
+        for final_exp in range(min_basefold_k_exp, era_sequence[-1]):
+            sequences.append(era_sequence + (final_exp,))
     return sequences
 
 
@@ -478,6 +490,7 @@ def get_or_build_distance_tables(
     if not start_k_eta_pairs:
         raise ValueError("No feasible (k0, eta) candidates under the current constraints")
     max_start_exp = max(start_k_exp for start_k_exp, _ in start_k_eta_pairs)
+    min_basefold_exp = getattr(args, "min_basefold_k_exp", args.min_k_exp)
     required_era_keys = {
         (log_k, r)
         for log_k in range(args.min_k_exp, max_start_exp + 1)
@@ -485,12 +498,14 @@ def get_or_build_distance_tables(
     }
     required_basefold_keys = {
         (d, c)
-        for d in range(args.min_k_exp, max_start_exp + 1)
+        # Include initial BaseFold baseline codes as well as switched outputs.
+        for d in range(min(args.min_k_exp, min_basefold_exp), max_start_exp + 1)
         for c in basefold_c_values
     }
+    required_basefold_keys.update((start_exp, 2) for start_exp, _ in start_k_eta_pairs)
 
     meta, era_table, basefold_table = read_distance_table(args.distance_table_path)
-    # Fast migration path from version 2 -> 3:
+    # In-memory migration from version 2 -> 3:
     # keep precomputed deltas, but update ERA inverse-rate semantics from
     # ceil(1.21 * r) to exact (1.21 * r), and adjust logged block length.
     if (
@@ -511,8 +526,8 @@ def get_or_build_distance_tables(
                 inv_rate=inv_rate,
                 delta=entry.delta,
             )
-        write_distance_table(args.distance_table_path, migrated_era, basefold_table)
-        return migrated_era, basefold_table
+        era_table = migrated_era
+        meta = {**meta, "distance_table_version": str(DISTANCE_TABLE_VERSION)}
 
     metadata_matches = (
         meta.get("distance_table_version") == str(DISTANCE_TABLE_VERSION)
@@ -521,24 +536,28 @@ def get_or_build_distance_tables(
         and meta.get("field_size_log2") == str(FIELD_SIZE_LOG)
         and meta.get("era_base_distance") == str(ERA_DB)
     )
-    tables_complete = required_era_keys.issubset(era_table) and required_basefold_keys.issubset(basefold_table)
+    if not metadata_matches:
+        era_table, basefold_table = {}, {}
 
-    if metadata_matches and tables_complete:
-        return era_table, basefold_table
-
-    era_mod = load_module_from_path("era_distance_module", Path("distance-analysis/era.py"))
-    basefold_mod = load_module_from_path("basefold_distance_module", Path("distance-analysis/basefold.py"))
-    era_table = precompute_era_distances(
-        era_mod,
-        list(range(args.min_k_exp, max_start_exp + 1)),
-        list(range(args.era_r_min, args.era_r_max + 1)),
-    )
-    basefold_table = precompute_basefold_distances(
-        basefold_mod,
-        list(range(args.min_k_exp, max_start_exp + 1)),
-        basefold_c_values,
-    )
-    write_distance_table(args.distance_table_path, era_table, basefold_table)
+    # Reuse compatible cached distances, supplementing only missing entries.
+    # In particular, extending the BaseFold output range never solves ERA at
+    # that smaller message length. Existing cache files are frozen inputs.
+    missing_era = required_era_keys - era_table.keys()
+    if missing_era:
+        era_mod = load_module_from_path("era_distance_module", Path("distance-analysis/era.py"))
+        for log_k, r in sorted(missing_era):
+            entry = solve_era_params(era_mod, log_k, r)
+            if entry is not None:
+                era_table[(log_k, r)] = entry
+    missing_basefold = required_basefold_keys - basefold_table.keys()
+    if missing_basefold:
+        basefold_mod = load_module_from_path("basefold_distance_module", Path("distance-analysis/basefold.py"))
+        for d, c in sorted(missing_basefold):
+            delta = float(basefold_mod.compute_formula(FIELD_SIZE_LOG, c, d, SECPARAM))
+            if 0 < delta < 1:
+                basefold_table[(d, c)] = BasefoldDistance(d=d, c=c, delta=delta)
+    if not args.distance_table_path.exists():
+        write_distance_table(args.distance_table_path, era_table, basefold_table)
     return era_table, basefold_table
 
 
@@ -693,6 +712,7 @@ def optimize(
                 num_codeswitches=num_codeswitches,
                 start_k_exp=start_k_exp,
                 min_k_exp=args.min_k_exp,
+                min_basefold_k_exp=getattr(args, "min_basefold_k_exp", args.min_k_exp),
             )
             for k_exponents in k_sequences:
                 final_k_exp = k_exponents[-1]
@@ -983,7 +1003,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--eta-min-exp", type=int, default=4)
     parser.add_argument("--eta-max-exp", type=int, default=14)
-    parser.add_argument("--min-k-exp", type=int, default=19, help="Must stay > 18.")
+    parser.add_argument("--min-k-exp", type=int, default=19,
+                        help="Minimum ERA input/intermediate message exponent; must stay > 18.")
+    parser.add_argument("--min-basefold-k-exp", type=int, default=18,
+                        help="Minimum switched BaseFold message exponent, independent of the ERA floor.")
     parser.add_argument("--final-message-exp", type=int, default=12)
     parser.add_argument("--min-codeswitches", type=int, default=1, choices=[1, 2, 3])
     parser.add_argument("--max-codeswitches", type=int, default=3, choices=[1, 2, 3])
@@ -1009,10 +1032,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> None:
-    args = build_parser().parse_args()
-    if not args.optimize_k0 and args.start_k_exp <= args.min_k_exp:
-        raise ValueError("start-k-exp must be strictly larger than min-k-exp")
+def validate_args(args) -> None:
+    if not args.optimize_k0 and args.start_k_exp < args.min_k_exp:
+        raise ValueError("start-k-exp must be >= min-k-exp (the ERA input floor)")
     if args.eta_min_exp > args.eta_max_exp:
         raise ValueError("eta-min-exp must be <= eta-max-exp")
     if args.eta_min_exp < 0:
@@ -1021,8 +1043,12 @@ def main() -> None:
         raise ValueError("start-k-exp must be <= universal-message-exp")
     if args.min_k_exp <= 18:
         raise ValueError("min-k-exp must be > 18")
-    if args.final_message_exp >= args.min_k_exp:
-        raise ValueError("final-message-exp must be below all k_i exponents")
+    if args.min_basefold_k_exp <= 0:
+        raise ValueError("min-basefold-k-exp must be positive")
+    if args.final_message_exp < 0:
+        raise ValueError("final-message-exp must be non-negative")
+    if args.final_message_exp >= min(args.min_k_exp, args.min_basefold_k_exp):
+        raise ValueError("final-message-exp must be below both ERA and BaseFold message floors")
     if args.min_codeswitches > args.max_codeswitches:
         raise ValueError("min-codeswitches must be <= max-codeswitches")
     if not power_of_two_values(args.basefold_c_min, args.basefold_c_max):
@@ -1032,6 +1058,20 @@ def main() -> None:
         raise ValueError(
             "No feasible (k0, eta) candidates from eta range and message-size constraints"
         )
+    if not any(generate_k_exponent_sequences(args.min_codeswitches, start_exp,
+                                             args.min_k_exp, args.min_basefold_k_exp)
+               for start_exp, _ in start_k_eta_pairs):
+        raise ValueError("No strictly decreasing chain fits the ERA and BaseFold exponent ranges")
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        validate_args(args)
+    except ValueError as error:
+        parser.error(str(error))
+    start_k_eta_pairs = candidate_start_k_eta_pairs(args)
 
     era_table, basefold_table = get_or_build_distance_tables(args)
     universal_message_size = 2**args.universal_message_exp
@@ -1041,10 +1081,11 @@ def main() -> None:
     budgets = [derived_budget]
 
     lines: list[str] = []
-    lines.append(f"Distance table written to: {args.distance_table_path}")
+    lines.append(f"Distance cache: {args.distance_table_path} (existing files are read-only; missing entries computed in memory)")
     lines.append(f"Precomputed ERA entries: {len(era_table)}")
     lines.append(f"Precomputed Basefold entries: {len(basefold_table)}")
     lines.append(f"Fixed ERA stage 0 repetition: r={FIXED_ERA_STAGE0_R}")
+    lines.append(f"Minimum message exponents: ERA={args.min_k_exp}, BaseFold output={args.min_basefold_k_exp}")
     lines.append(f"Conjecture mode: {'ON (eps=delta)' if args.conjecture else 'OFF'}")
     lines.append(
         f"Eta exponent range: [{args.eta_min_exp}, {args.eta_max_exp}] "

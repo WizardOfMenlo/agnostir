@@ -2,7 +2,7 @@ Title
 Field-Agnostic SNARKs with Small Proofs via Encode-Repeat-Accumulate (ERA) Codes
 
 Revision
-era-codes-artifact-20261130-review; Git tag artifact-2026-11-30-review.
+era-codes-artifact-20261201-figure7; Git tag artifact-2026-12-01-figure7.
 SOURCE_VERSION.json and SHA256SUMS identify the exact archived source and payload.
 
 Description
@@ -12,8 +12,10 @@ parameters, complete measured-source snapshots and diffs, recovered numerical
 search grids, and expected-versus-regenerated paper comparisons. It does not
 include a paper PDF. The public paper is https://eprint.iacr.org/2026/864.
 Tables 3/4/6 retain their historical measurement provenance; current runs generate
-and verify exact serialized proofs. Figure 7 is corrected to enforce strict
-shrinking: ERA is larger at 2^24 and smaller at the four larger sampled points.
+and verify exact serialized proofs. Figure 7 uses strict shrinking with separate
+minimum exponents for ERA input/intermediate messages (19) and terminal BaseFold
+messages (18). At 2^24, ERA is estimated at 2599.616 KB versus BaseFold's
+3376.288 KB; the earlier 5362.784 KB result restricted both minima to 19.
 
 Licenses and disclosure
 Original project code is MIT. Inherited src/poly_utils implementations retain
@@ -24,8 +26,11 @@ active build. Unmodified historical snapshots retain their original notices
 and are documented separately. Human authors retain responsibility.
 
 Reviewer response
-artifact/REVIEWER_RESPONSE.md answers every requested correction. Installation,
-commands, time and free-memory allowances are in artifact/README.md.
+The reviewer response is provided separately as submission-portal text.
+artifact/REVIEWER_RESPONSE.md is the frozen November 30 response and predates
+the independent terminal BaseFold bound. Current reproduction commands, time
+and free-memory allowances are in artifact/README.md; the current Figure 7
+explanation is in artifact/paper-corrections.md.
 The source archive can be attached to the artifact review; no portal upload or
 committee badge is claimed by this metadata. The manuscript patch remains
 unapplied unless separately approved by the authors.

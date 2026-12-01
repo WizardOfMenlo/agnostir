@@ -23,10 +23,10 @@
     }
   ],
   "artifact_contact": "abaweja@upenn.edu",
-  "version": "era-codes-artifact-20261130-review",
+  "version": "era-codes-artifact-20261201-figure7",
   "metadata_source": "Author metadata retained from the submitted artifact; paper is linked separately, not redistributed.",
   "license": "MIT",
-  "submission_status": "reviewer revision; archive and Git release identities are recorded in SOURCE_VERSION.json",
+  "submission_status": "Figure 7 search-range revision; archive and Git release identities are recorded in SOURCE_VERSION.json",
   "paper_abstract_file": "artifact/paper-abstract.txt",
   "submission_form_text": "artifact/submission-form.txt",
   "requirements_url": "https://asiacrypt.iacr.org/2026/artifacts.php",
@@ -44,6 +44,6 @@
   },
   "repository_url": "https://github.com/WizardOfMenlo/agnostir/",
   "notebook": "distance-analysis/exponent-behavior.ipynb",
-  "release_tag": "artifact-2026-11-30-review",
+  "release_tag": "artifact-2026-12-01-figure7",
   "paper_url": "https://eprint.iacr.org/2026/864"
 }

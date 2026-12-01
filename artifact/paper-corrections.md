@@ -14,23 +14,34 @@ input/output message-exponent chains are `(19,19)`, `(21,21)`, `(23,23)`,
 `k_fin < k_0` for a single codeswitch.
 
 Commit `c92e46c` corrected the generator from combinations with replacement to
-strictly decreasing combinations. The figure was not regenerated. At input
-size `2^24`, the default minimum exponent `19` eliminates the old `(19,19)`
-candidate, leaving `(20,19)`. Its larger proof explains the reviewer's result.
+strictly decreasing combinations. The figure was not regenerated. The earlier
+strict search also applied `--min-k-exp 19` to the terminal BaseFold message.
+That shared lower bound eliminated both the old `(19,19)` candidate and the
+strict `(19,18)` analytical candidate, leaving `(20,19)` at input size `2^24`.
+This search-range mismatch explains the reviewer's 5,362.784 KB result.
+
+The current optimizer keeps `--min-k-exp 19` for ERA messages and adds a separate
+`--min-basefold-k-exp` for terminal BaseFold, defaulting to `18`. The strict
+`(19,18)` candidate gives **2,599.616 KB**, below BaseFold's **3,376.288 KB**.
+Setting the terminal minimum back to `19` reproduces the previous restricted
+5,362.784 KB result. This extension preserves strict shrinking; it does not
+reintroduce the historical equal-size candidates.
+
 All five historical ERA points, rather than only the first, used the relaxed
 search space. Restoring that old search reproduces history but does not make its
 candidates satisfy the paper's stated construction.
 
 | Message exponent | Historical ERA KB | Corrected strict ERA KB | BaseFold KB | Corrected chain |
 |---:|---:|---:|---:|---|
-| 24 | 2524.096 | 5362.784 | 3376.288 | (20,19) |
+| 24 | 2524.096 | 2599.616 | 3376.288 | (19,18) |
 | 26 | 2879.008 | 2937.408 | 4507.392 | (21,20) |
 | 28 | 3300.576 | 3341.504 | 5917.856 | (23,22) |
 | 30 | 3673.856 | 3690.016 | 7668.160 | (24,23) |
 | 32 | 4008.864 | 4013.728 | 9846.560 | (26,25) |
 
-KB here means 1,000 bytes. At `2^24` the corrected ERA estimate exceeds BaseFold;
-it is smaller at the four larger sampled sizes.
+KB here means 1,000 bytes. The current strict `2^24` estimate is smaller than
+BaseFold; the former opposite comparison came from the terminal-exponent
+restriction, not a requirement of the construction.
 The strict `2^32` value already matches Table 5's worked example, so that table's
 4.013728 MB total does not change. These are the retained analytical model's
 costs and cached numerical distances, not estimates claimed to equal the
@@ -67,6 +78,34 @@ python3 -B artifact/paper-results/legacy-estimator-e508d24.py \
 That command should not be used to reinstate the equal-size candidate as a
 result satisfying the strict-shrink construction.
 
+## Reproduce the two strict search ranges
+
+In the **MacBook's zsh or a Linux/WSL Bash shell**, from the artifact root with
+the analysis requirements installed, create the output parent and run:
+
+```sh
+mkdir -p results
+# Current strict search: ERA minimum 19, independent terminal BaseFold minimum 18.
+python3 -B proof-size-estimate.py \
+  --optimize-k0 --universal-message-exp 24 \
+  --min-k-exp 19 --min-basefold-k-exp 18 \
+  --min-codeswitches 1 --max-codeswitches 1 \
+  --distance-table-path precomputed_distances.txt \
+  --optimization-output-path results/strict-figure7-k24-terminal18.txt
+
+# Previous restricted strict search: terminal BaseFold minimum also 19.
+python3 -B proof-size-estimate.py \
+  --optimize-k0 --universal-message-exp 24 \
+  --min-k-exp 19 --min-basefold-k-exp 19 \
+  --min-codeswitches 1 --max-codeswitches 1 \
+  --distance-table-path precomputed_distances.txt \
+  --optimization-output-path results/strict-figure7-k24-terminal19.txt
+```
+
+The first command gives `(19,18)` / 2,599.616 KB; omitting
+`--min-basefold-k-exp 18` uses the same default. The second gives `(20,19)` /
+5,362.784 KB. The legacy command above instead gives `(19,19)` / 2,524.096 KB.
+
 ## One comparison command
 
 In the **MacBook's zsh**, with the artifact's Python analysis requirements
@@ -81,7 +120,8 @@ The command does not start any Rust benchmark. It:
 1. Recalculates all 36 Table 1 cells and compares candidates rounded down to
    four decimals with the published values. Raw values are retained in JSON.
 2. Regenerates Table 5 and all five strict-shrink Figure 7 points from the
-   retained distance cache, alongside the recovered historical values.
+   retained distance cache with independent ERA/terminal BaseFold lower bounds
+   19/18, alongside the recovered historical values.
 3. Reruns the Table 4 interleaving planner and the Table 6 BaseFold selection.
 4. Reruns the complete joint wire-size search over the recovered, checksum-verified
    sparse-base grid for Table 6 ERA. This default reuses the base-grid numerical

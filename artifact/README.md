@@ -1,7 +1,7 @@
 # Evaluator guide: ERA codes artifact
 
-Review release: `era-codes-artifact-20261130-review`; intended repository tag:
-`artifact-2026-11-30-review`. Use the finalized distribution's `SOURCE_VERSION.json`
+Review release: `era-codes-artifact-20261201-figure7`; intended repository tag:
+`artifact-2026-12-01-figure7`. Use the finalized distribution's `SOURCE_VERSION.json`
 and `SHA256SUMS` for exact identity; tag publication is not asserted here.
 
 The [paper](https://eprint.iacr.org/2026/864) compares common-interleaved encoders
@@ -134,11 +134,13 @@ and reruns Table 6's joint search over the hash-checked historical base grid.
 `paper-search` also rebuilds that numerical base grid. Table 2 is asymptotic.
 See [the search procedure](parameter-search.md) for scope, commands and caches.
 
-**All five historical ERA points in Figure 7 used equal-size chains outside the
-stated strict shrinking-chain construction.** At `2^24`, the corrected strict
-estimate is **5,362.784 KB**, exceeding BaseFold's **3,376.288 KB**. The retained
-legacy estimator reproduces the old points; its exact original producing
-revision is not established. Estimates are distinct from measured wire sizes.
+**Historical Figure 7 ERA points used equal-size chains.** The strict optimizer
+now separates ERA's minimum exponent `19` from terminal BaseFold's minimum `18`
+(`--min-basefold-k-exp`, default `18`). At `2^24`, strict `(19,18)` gives
+**2,599.616 KB**, below BaseFold's **3,376.288 KB**; setting the terminal minimum
+to `19` reproduces the previous restricted 5,362.784 KB result. The retained
+legacy estimator reproduces the old equal-size point, 2,524.096 KB; its exact
+original producing revision is not established. These are analytical estimates.
 The [correction record](paper-corrections.md) includes the proposed manuscript
 patch; this artifact does not silently edit the paper's TeX sources.
 

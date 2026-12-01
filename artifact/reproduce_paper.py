@@ -78,14 +78,21 @@ def table1(reference, planner, checks):
     return rows
 
 
-def analytic_candidate(model, era, basefold, message_log):
-    args = model.build_parser().parse_args([
+def analytical_args(model, message_log, *, min_basefold_k_exp=None):
+    arguments = [
         '--optimize-k0', '--universal-message-exp', str(message_log),
         '--min-codeswitches', '1', '--max-codeswitches', '1',
         '--min-k-exp', '19', '--final-message-exp', '12',
         '--eta-min-exp', '4', '--eta-max-exp', '14',
         '--era-r-min', '4', '--era-r-max', '16',
-        '--basefold-c-min', '2', '--basefold-c-max', '16'])
+        '--basefold-c-min', '2', '--basefold-c-max', '16']
+    if min_basefold_k_exp is not None:
+        arguments += ['--min-basefold-k-exp', str(min_basefold_k_exp)]
+    return model.build_parser().parse_args(arguments)
+
+
+def analytic_candidate(model, era, basefold, message_log, *, min_basefold_k_exp=None):
+    args = analytical_args(model, message_log, min_basefold_k_exp=min_basefold_k_exp)
     budget = int(model.BUDGET_SCALE * (1 << message_log)
                  * model.ERA_BLOCK_INV_RATE_HINT * model.FIXED_ERA_STAGE0_R)
     best, _ = model.optimize(args, era, basefold, [budget], conjecture=False)
@@ -100,19 +107,27 @@ def analytical_results(reference, checks):
     model = load_module('paper_current_estimator', ROOT / 'proof-size-estimate.py')
     legacy_path = ROOT / 'artifact/paper-results/legacy-estimator-e508d24.py'
     legacy = load_module('paper_legacy_estimator', legacy_path)
-    metadata, era, basefold = model.read_distance_table(ROOT / 'precomputed_distances.txt')
+    metadata, _, _ = model.read_distance_table(ROOT / 'precomputed_distances.txt')
     checks.equal('Analytical cache version', '3', metadata.get('distance_table_version'))
+    # Fill terminal BaseFold entries below the ERA minimum in memory. The
+    # historical cache remains unchanged for the exact legacy reproducer.
+    args = analytical_args(model, max(row['message_log'] for row in reference['figure7']))
+    args.distance_table_path = ROOT / 'precomputed_distances.txt'
+    era, basefold = model.get_or_build_distance_tables(args)
     figure_rows = []
     worked_example = None
     for expected in reference['figure7']:
         log = expected['message_log']
         candidate, baseline = analytic_candidate(model, era, basefold, log)
+        restricted, _ = analytic_candidate(model, era, basefold, log, min_basefold_k_exp=19)
         old_candidate, _ = analytic_candidate(legacy, era, basefold, log)
         actual = model.candidate_proof_size_kb(candidate)
         old = legacy.candidate_proof_size_kb(old_candidate)
+        restricted_size = model.candidate_proof_size_kb(restricted)
         baseline_size = model.baseline_proof_size_kb(baseline)
         for label, wanted, observed in [
             ('current strict ERA', expected['corrected_era_kb'], actual),
+            ('strict ERA with terminal minimum 19', expected['restricted_era_kb'], restricted_size),
             ('historical relaxed ERA', expected['historical_era_kb'], old),
             ('BaseFold', expected['baseline_kb'], baseline_size),
         ]:
@@ -122,9 +137,11 @@ def analytical_results(reference, checks):
                      all(a > b for a, b in zip(candidate.k_exponents, candidate.k_exponents[1:])))
         figure_rows.append(dict(message_log=log, baseline_kb=baseline_size,
                                 historical_era_kb=old, corrected_era_kb=actual,
+                                restricted_era_kb=restricted_size,
                                 difference_kb=actual-old,
                                 historical_chain=list(old_candidate.k_exponents),
                                 corrected_chain=list(candidate.k_exponents),
+                                restricted_chain=list(restricted.k_exponents),
                                 historical_eta=old_candidate.eta, corrected_eta=candidate.eta,
                                 historical_satisfies_strict_shrink=all(
                                     a > b for a, b in zip(old_candidate.k_exponents, old_candidate.k_exponents[1:]))))
@@ -152,7 +169,8 @@ def analytical_results(reference, checks):
                 cache_sha256=sha256(ROOT / 'precomputed_distances.txt'),
                 current_script_sha256=sha256(ROOT / 'proof-size-estimate.py'),
                 legacy_script_sha256=sha256(legacy_path),
-                search_parameters=dict(min_k_exp=19, final_message_exp=12,
+                search_parameters=dict(min_k_exp=19, min_basefold_k_exp=18,
+                                       restricted_min_basefold_k_exp=19, final_message_exp=12,
                                        eta_exponents=[4, 14], codeswitch_count=1,
                                        era_repetitions=[4, 16], basefold_inverse_rates=[2, 4, 8, 16],
                                        fixed_initial_repetition=4, initial_inverse_rate=4.84,
@@ -160,6 +178,8 @@ def analytical_results(reference, checks):
                                        conjecture=False),
                 scope='Historical analytical model and cached distances; not serialized proof lengths. '
                       'All historical ERA points use equal-size chains outside the stated strict-shrink construction. '
+                      'The current search permits terminal BaseFold exponent 18 while ERA stages remain at least 19; '
+                      'the earlier restricted strict search used 19 for both. '
                       'e508d24 is an exact recoverable reproducer, not a proven original producer revision.')
 
 
@@ -352,6 +372,7 @@ def saved_directory(table):
 def write_figure(rows, directory):
     path = directory / 'figure7.csv'
     fields = ['message_log', 'baseline_kb', 'historical_era_kb', 'corrected_era_kb',
+              'restricted_era_kb', 'restricted_chain',
               'difference_kb', 'historical_chain', 'corrected_chain', 'historical_eta',
               'corrected_eta', 'historical_satisfies_strict_shrink']
     with path.open('w', newline='') as stream:
@@ -373,7 +394,8 @@ def write_figure(rows, directory):
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="620" height="440" viewBox="0 0 620 440">',
            '<title>Corrected Figure 7: strict-shrink analytical proof-size model</title>',
            '<desc>All five ERA points regenerated with strictly decreasing message sizes. '
-           'ERA exceeds BaseFold at message length 2^24. Decimal KB; not measured proof bytes.</desc>',
+           'Terminal BaseFold exponent may reach 18 while ERA exponents remain at least 19. '
+           'ERA is smaller than BaseFold at all five sampled sizes. Decimal KB; not measured proof bytes.</desc>',
            '<rect width="620" height="440" fill="white"/>',
            '<g font-family="sans-serif" font-size="13" fill="#17212b">']
     for kb in range(0, 10001, 2000):
@@ -420,11 +442,14 @@ def markdown_report(report):
                   'Both terminate at message exponent 12. These choices are checked against the published reference.']
         lines += ['', '## Figure 7 correction', '',
                   'All five historical ERA points used equal-size chains, outside the paper’s stated strict-shrink construction. '
-                  'At 2^24 the corrected ERA estimate exceeds BaseFold; it is smaller at the four larger sampled sizes. '
+                  'The new search keeps ERA exponents at least 19 but permits terminal BaseFold exponent 18. '
+                  'At 2^24 this gives 2599.616 KB with chain [19, 18], below BaseFold’s 3376.288 KB; '
+                  'restricting both minima to 19 gives the previous 5362.784 KB result. '
+                  'The strict ERA estimate is smaller at all five sampled sizes. '
                   'These are analytical estimates, not measured wire lengths.', '',
-                  '| Message exponent | Published ERA KB | Corrected ERA KB | BaseFold KB | Old chain | Corrected chain |',
-                  '|---:|---:|---:|---:|---|---|']
-        lines += [f"| {r['message_log']} | {r['historical_era_kb']:.3f} | {r['corrected_era_kb']:.3f} | {r['baseline_kb']:.3f} | {r['historical_chain']} | {r['corrected_chain']} |" for r in report['analytical']['figure7']]
+                  '| Message exponent | Published ERA KB | Strict ERA, BF minimum 19 KB | Strict ERA, BF minimum 18 KB | BaseFold KB | Old chain | New strict chain |',
+                  '|---:|---:|---:|---:|---:|---|---|']
+        lines += [f"| {r['message_log']} | {r['historical_era_kb']:.3f} | {r['restricted_era_kb']:.3f} | {r['corrected_era_kb']:.3f} | {r['baseline_kb']:.3f} | {r['historical_chain']} | {r['corrected_chain']} |" for r in report['analytical']['figure7']]
         lines += ['', 'e508d24 is an exact recovered reproducer; the literal original producer revision and plotting command are not proven.']
     if 'parameter_selections' in report:
         selections = report['parameter_selections']

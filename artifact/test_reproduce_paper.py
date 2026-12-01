@@ -86,8 +86,13 @@ class FigureCorrectionTests(unittest.TestCase):
         self.assertTrue(all(not row['historical_satisfies_strict_shrink'] for row in result['figure7']))
         first = result['figure7'][0]
         self.assertEqual(first['historical_chain'], [19, 19])
-        self.assertEqual(first['corrected_chain'], [20, 19])
-        self.assertGreater(first['corrected_era_kb'], first['baseline_kb'])
+        self.assertEqual(first['corrected_chain'], [19, 18])
+        self.assertEqual(first['restricted_chain'], [20, 19])
+        self.assertEqual(first['corrected_era_kb'], 2599.616)
+        self.assertEqual(first['restricted_era_kb'], 5362.784)
+        self.assertLess(first['corrected_era_kb'], first['baseline_kb'])
+        self.assertEqual(result['search_parameters']['min_k_exp'], 19)
+        self.assertEqual(result['search_parameters']['min_basefold_k_exp'], 18)
         with tempfile.TemporaryDirectory(prefix='era-figure-test-') as temporary:
             directory = Path(temporary)
             R.write_figure(result['figure7'], directory)
